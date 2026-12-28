@@ -1,0 +1,39 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx}
+\usepackage[unicode=true,colorlinks,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{142838}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{gray}{HTML}{42596A}
+\definecolor{light}{HTML}{C8D9DD}
+\hypersetup{pdftitle={Verification appendix for I-Love-Q universality},pdfauthor={Jan Vorel}}
+\makeatletter
+\def\ps@verify{%
+\def\@oddhead{{\small\color{gray}Jan Vorel\hfill $I$--Love--$Q$ universality\qquad Verification appendix}}
+\let\@evenhead\@oddhead
+\def\@oddfoot{{\small\color{gray}26 December 2026\hfill\thepage}}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{verify}
+\setlength{\parindent}{0pt}
+\linespread{1.045}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\partpage}[2]{\clearpage\pdfbookmark[1]{S#1. #2}{sec#1}%
+\noindent{\color{teal}\large\bfseries S#1}\quad{\color{ink}\fontsize{18}{22}\selectfont\bfseries #2}\par
+\vspace{-5pt}{\color{light}\rule{\linewidth}{.9pt}}\par}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\color{teal}\fontsize{12}{15}\selectfont\bfseries #1}\par\nopagebreak}
+\newcommand{\pathsrc}[1]{{\color{teal}\small\detokenize{#1}}}
+\newcommand{\code}[1]{\par{\small\color{gray}\textbf{Replay}\enspace\texttt{\detokenize{#1}}}\par}
+\newcommand{\I}{\bar I}
+\newcommand{\Q}{\bar Q}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\av}{\bar\varepsilon}
+\newcommand{\Ms}{M_\odot}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\pd}{\partial}
+\renewcommand{\theequation}{S\arabic{equation}}
+\AtBeginDocument{\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}

@@ -1,0 +1,469 @@
+\documentclass[aps,prd,twocolumn,10pt,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\definecolor{blueink}{HTML}{135571}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blueink,citecolor=blueink,urlcolor=blueink,
+ pdftitle={I-Love-Q universality and the limits of resolving density jumps in neutron stars},
+ pdfauthor={Jan Vorel}}
+\newcommand{\I}{\bar I}
+\newcommand{\Q}{\bar Q}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\av}{\bar\varepsilon}
+\newcommand{\Ms}{M_\odot}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\vs}[1]{Sec.~S#1 of the Verification Appendix}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title{I--Love--Q universality and the limits of resolving density jumps in neutron stars}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{December 26, 2026}
+\begin{abstract}
+How much of a neutron star's interior survives in its response to a tide or to rotation?
+We give a sufficient condition on the spherical density and pressure profiles under which the tidal deformability predicts the dimensionless moment of inertia to $0.55\%$ and the spin quadrupole to $0.99\%$. A comparison in general relativity bounds the two responses at the same tide. The proof uses interval arithmetic and allows density discontinuities. Causality and radial stability alone do not suffice. Two self-bound stars can have the same mass and deformability yet force a quadrupole error above $1.103\%$. Conversely, even exact measurements of all three responses, mass and radius need not distinguish a density jump from a continuous layer. For two specified hybrid families, one equation of state can be adjusted to preserve any finite catalogue in the stated ranges while the fractional jump varies from zero to ten percent. Both results follow from how little information a core must pass to the fluid above it.
+\end{abstract}
+\maketitle
+
+\section{What the mantle receives}\label{sec:idea}
+
+Consider two stars with masses $1.400$ and $2.022\,\Ms$.
+Suppose we know the radius of each, its response to a static tide,
+its moment of inertia and how much it bulges when it rotates.
+For the example below, all these numbers are consistent with a ten-percent
+density jump in both stars. They are also consistent with one continuous
+equation of state in which the change takes place over about $2.04\%$ and
+$1.09\%$ of the respective radii. Improving the precision of those numbers
+cannot resolve the difference.
+
+There is a simple reason to look for such a pair. Imagine cutting a star
+at a pressure just below the region of interest. To calculate the
+spherical mantle we need the radius of the cut and the mass inside it.
+To calculate the mantle's response we need only three more numbers.
+If a change in the core leaves these five numbers fixed, the mantle
+transmits exactly the same signal to infinity. The hard question is
+whether a common, causal change of the matter law can do this for
+several stars at once.
+
+The same five numbers also help explain the success of the
+$I$--Love--$Q$ relations \cite{YagiYunes2013Science,YagiYunes2013PRD,YagiYunes2017Review}.
+Matter enters the three response equations in a particularly simple
+way. A local bound on how dilute a shell can be relative to the interior
+allows us to confine the responses together, however the density varies
+between shells. The narrowness of this allowed region is a quantitative
+property of the stellar equations. Counting the data at the cut alone
+would give no estimate of its width.
+
+Earlier explanations have examined self-similar isodensity surfaces,
+near-incompressibility, stationarity and linear response
+\cite{Yagi2014Why,Sham2015,Chan2016,Hu2026}. Reformulations of the
+perturbation equations and asymptotic arguments isolate related
+simplifications \cite{Kyutoku2025,Kamata2026}. Here the forward question
+is a uniform error bound over a specified set of profiles, including
+large departures from a reference star. The inverse question concerns
+exact agreement at finitely many stars. It differs from near coincidences
+of tidal curves \cite{RaithelMost2023} and from reconstruction given a
+complete sequence \cite{Lindblom2014}. A separate lower bound on the
+strongest interior gravity follows from a tidal measurement alone
+\cite{Vorel2026}. None of the arguments below requires that bound.
+
+\section{Three responses in a common fluid}\label{sec:flow}
+
+Use $G=c_{\rm light}=1$. We consider a regular, isotropic perfect fluid
+with a finite zero-pressure surface, positive interior density and
+pressure, no horizon and no surface stress. We allow finitely many
+piecewise smooth phases with equilibrium matching. On this spherical
+background take the static electric quadrupole tide and uniform slow
+rotation through second order \cite{Hinderer2008,*Hinderer2009erratum,DamourNagar2009,Hartle1967,HartleThorne1968}.
+Write
+\begin{equation}
+ \Lambda=\lambda/M^5,\qquad \I=I/M^3,\qquad
+ \Q=-QM/J_{\rm spin}^2 .
+ \label{eq:obs}
+\end{equation}
+Here $Q$ is negative for an oblate star. The ratios in
+Eq.~(\ref{eq:obs}) use the slow-rotation coefficients.
+
+The homogeneous quadrupolar distortion and the distortion forced
+by rotation obey the same linear system with different sources.
+Write their metric pairs as $(h_H,v_H)$ and $(h_2,v_2)$.
+The forced solution can be changed by adding a multiple of the
+homogeneous one. Subtracting off this freedom leaves the three
+numbers promised above,
+\begin{equation}
+ U=\frac{v_H}{h_H},\qquad \eta=\frac{\dif\ln\varpi}{\dif\ln r},
+ \qquad B=\frac{v_2-Uh_2}{(rj\varpi)^2} .
+ \label{eq:cut}
+\end{equation}
+Here $\varpi=\Omega-\omega$ is rotation relative to local inertial
+frames, $j=e^{-\nu/2}\sqrt{1-2m/r}$ and $g_{tt}=-e^\nu$.
+The ratio $U$ measures the direction of the tidal solution.
+The subtraction in $B$ keeps only the displacement away from that
+direction caused by rotation. The subtraction also removes an
+arbitrary normalization at the centre.
+
+With $D=\dif/\dif\ln r$, define $z=m/r$, $P=4\pi r^2p$,
+$f=1-2z$, $s=z+P$, $g=s/f$, $a=4\pi r^2(\ep+p)/s$,
+$b=P/s$ and $t=-U/s$. Direct elimination gives
+\begin{align}
+ Dt&=2/f+t[3-2a-4b+(2+a)g-2t],\nonumber\\
+ D\eta&=-\eta^2-3\eta+ag(4+\eta),\nonumber\\
+ DB&=(-2t-2-2\eta+2ag)B+F,\label{eq:responses}\\
+ F&=(1+g-Ug)(2ag/3+\eta^2/6)\nonumber\\
+   &\hspace{1em}+(t/2)(2ag/3-\eta^2/6).\nonumber
+\end{align}
+At fixed state each rate is affine in the local energy density $\ep$.
+There is no derivative of $\ep$. A jump changes the rate, while
+$U,\eta,B$ pass through continuously. In the conventional tidal
+logarithmic derivative $D\ln h_H$ the same transition produces the
+finite jump $4\pi r^2[\ep]/s$, including at a self-bound surface
+\cite{Takatsy2020}. Applying that jump a second time to $U$ would
+give the wrong tide.
+
+\paragraph{A sign before a percentage.}
+In Newtonian gravity the quadrupolar centrifugal potential has the
+same radial dependence as the imposed tide. With the conventions
+above this gives $\Q_{\rm N}\I_{\rm N}^2=\Lambda_{\rm N}$.
+In relativity the rotation relative to local inertial frames changes
+with depth, and the exterior has a spin contribution even in vacuum.
+For nonincreasing mean density we find the strict inequality
+\begin{equation}
+                 (\Q-1)\I^2>\Lambda .
+ \label{eq:gap}
+\end{equation}
+To see where its sign comes from, set $Z_T=fU+2z(1-z)$,
+$\chi=1+\eta/3$ and
+\begin{equation}
+ E=3B+\frac{\eta^2}{12}
+ \left[1-t\left(1+s+\frac{5b}{4-3b}\right)\right]-\chi^2 Z_T .
+ \label{eq:E}
+\end{equation}
+The last term in the parentheses vanishes at the surface. In the
+interior it allows the source in $DE=(-2t-2-2\eta+2ag)E+\mathcal R$
+to be bounded below by $(ag^2+P)/4$. The regular central solution
+then gives $E(R)>0$. Vacuum matching makes the left side of
+Eq.~(\ref{eq:gap}) minus its right side a positive multiple of
+$E(R)$ (\vs{2}). This sign links all three responses. It leaves
+room for a wide spread in their values.
+
+\begin{figure}[!t]
+ \centering\includegraphics[width=.94\columnwidth]{figures/fig1.pdf}
+ \caption{(a) Eight $1.4\,\Ms$ models (blue) avoid $q<q_0$ (shaded).
+ The high-$\Q$ stars in R (solid orange) and J (dashed orange) enter it.
+ On R at $1-w\simeq0.131$, $q\simeq0.414$ while $q_0\simeq0.498$.
+ The bounds on $A$ apply separately. (b) Among 1,604 models,
+ filled blue points pass the profile test and open gray points fail it.
+ Dashes mark $\pm0.99\%$. Orange lines join the errors of stars
+ with equal tides.}
+ \label{fig:profile}
+\end{figure}
+
+\section{When a tide predicts both spin responses}\label{sec:bound}
+
+The amount of mass in a shell relative to the interior is the
+quantity we control. Let
+\begin{align}
+ \av&=\frac{3m}{4\pi r^3},\quad q=\frac{\ep}{\av},\quad
+ u=\frac{p}{\av},\quad Z=\frac{z}{1-2z},\nonumber\\
+ w&=\left(1+\frac{Z(1+u)^2}{5u}\right)^{-1/12},
+ \quad y=1-w,\nonumber\\
+ A&=\frac{Z(1+u)+5u/(1+u)}{1+6w^{12}/5} .
+ \label{eq:depth}
+\end{align}
+The variable $y$ runs from the centre to the surface. It resolves
+the low-pressure mantle where $q$ can fall rapidly. The upper bound
+$q\le1$ means that the mean density does not increase outwards,
+since $D\ln\av=3(q-1)$.
+
+\paragraph{Theorem 1 (forward bound).}
+Require, almost everywhere on the regular pieces,
+\begin{align}
+ \frac18\le A\le\frac9{16},\qquad q_0(w)\le q\le 1,\label{eq:band}\\
+ q_0(w)=
+ \begin{cases}
+ w^4(1+34y)/(1+40y),&w>3/4,\\
+ w^9(1+9w^4),&w<3/4 .
+ \end{cases}\nonumber
+\end{align}
+Take the smaller limiting value at equality and the appropriate
+one-sided traces at interfaces. Define $\sigma=(\ln\Lambda-5.5)/4$
+and predictions by
+\begin{align}
+ \ln\widehat I={}&2.39094+0.98826\sigma+0.20513\sigma^2
+                 -0.02903\sigma^3,\nonumber\\
+ \ln\widehat Q={}&1.55483+1.26403\sigma-0.01657\sigma^2\nonumber\\
+                 &-0.10051\sigma^3+0.04952\sigma^4 .
+ \label{eq:fit}
+\end{align}
+Then
+\begin{equation}
+ \left|\frac{\widehat I}{\I}-1\right|<0.0055,\qquad
+ \left|\frac{\widehat Q}{\Q}-1\right|<0.0099 .
+ \label{eq:bound}
+\end{equation}
+The denominator is the true response. At the surface $A=Z$, so
+the hypothesis restricts compactness to $1/10\le M/R\le9/34$.
+The interior restriction carries information beyond compactness.
+
+
+
+\paragraph{Proof strategy.}
+At a given tide, how far apart can the spin responses get?
+Bounding three separate ranges would compare a large spin response
+from one star with a small tide from another. Instead we follow the
+tide as a coordinate and place upper and lower surfaces on the two
+spin responses at that very coordinate. The normalized variables
+$v=g/\eta$ and $L=36Bv^2/g$ have finite central limits.
+
+At first contact with a proposed surface, subtract the velocity of
+the surface from the outward velocity of the response. This difference
+is affine in $q$, by Eq.~(\ref{eq:responses}) and the mass and pressure
+equations. It suffices to check that both $q=q_0$ and $q=1$ point
+inwards. This local test places no requirement that either endpoint
+density can be followed throughout a star. The spin variables remain
+coupled in the test. In particular the lower $L$ surface must withstand
+the minimum over the full interval of $v$.
+
+We supply polynomial comparison surfaces on 96 depth intervals.
+A finite calculation checks 2,532 polynomial sign conditions,
+including increasing depth and the tidal coordinate orientation.
+The centre starts inside, consecutive faces agree, and
+Eq.~(\ref{eq:cut}) carries the comparison through density jumps.
+Vacuum matching of the final surfaces gives absolute log errors
+below $0.00548$ and $0.00985$. Exponentiation proves
+Eq.~(\ref{eq:bound}). Sections S3 and S4 of the Verification Appendix
+specify the inequalities, the witness and independent arithmetic
+checks. The coefficients in Eqs.~(\ref{eq:band}) and (\ref{eq:fit})
+were chosen with numerical guidance. The bound is uniform over the
+resulting class. We claim no optimality for either choice.
+
+\paragraph{Range of application.}
+For fourteen specified piecewise polytropes \cite{Read2009},
+interval enclosures cover continuous ranges of central density whose
+masses bracket $1.2$--$1.6\,\Ms$ (\vs{5}). Figure~\ref{fig:profile}
+shows a separate calculation with 146 tabulated laws
+\cite{LALSuite}. Of 1,604 configurations, 1,052 pass the background
+test. All 1,052 satisfy both error bounds numerically. Of the 552
+outside, 473 still satisfy both and 79 miss at least one.
+Thus failure of the profile test gives no converse inference.
+
+For a concrete external check, a published numerical model
+\cite{QLtable} has $\Lambda=651.93034$. Equation~(\ref{eq:fit})
+predicts $(14.0825,6.4379)$. A separate calculation with
+QLIMR \cite{QLmodule} gives $(14.1233,6.4241)$, deviations
+of $-0.289\%$ and $+0.215\%$. These are simulated stellar responses.
+The released row supplies the tide, and the rotation calculation
+supplies the comparison values.
+
+\section{How far the bound can extend}\label{sec:obstruction}
+
+Could a better predictor work to one percent on \emph{all} causal,
+radially stable stars? For two positive quadrupoles $a<b$ at the same
+input, the best possible common value and its worst error are
+\begin{equation}
+ Q_{\rm opt}=\frac{2ab}{a+b},\qquad
+ \inf_h\max\{|h/a-1|,|h/b-1|\}=\frac{b-a}{b+a}.
+ \label{eq:minimax}
+\end{equation}
+They follow by balancing the two fractional errors. Even a predictor
+with access to mass as well as tide encounters this obstruction.
+
+\begin{table}[!htb]
+ \caption{Stars of equal mass and equal $\Lambda$ within each row.
+ Entries are rounded. The errors are strict lower bounds
+ from enclosures over the matching pressure intervals.}
+ \label{tab:obstructions}
+ \begin{ruledtabular}
+ \begin{tabular}{cccccc}
+ Pair & $M/\Ms$ & $\Lambda$ & lower $\Q$ & higher $\Q$ & Error\\
+ \hline
+ R & 1.6 & 155.757 & 4.076 & 4.167 & $>1.103\%$\\
+ J & 1.4 & 191.512 & 4.351 & 4.440 & $>1.007\%$
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+In Table~\ref{tab:obstructions} we vary the central pressure on
+one law until its tide equals the other star's. Opposite strict
+signs at the two ends of a pressure interval and continuity give
+an exact match. An enclosure of the quadrupole on the entire
+interval suffices for Eq.~(\ref{eq:minimax}). Scaling each law's
+density unit then fixes the common mass without changing the
+dimensionless responses. Each scaled law also supports a radially
+stable star above $2\,\Ms$ (\vs{6}).
+
+Both pairs are self-bound with finite surface density. Their
+low-density equations of state need not agree. In pair R density
+is continuous everywhere inside each star. In pair J the
+higher-$\Q$ star has an interior jump. These examples delimit the
+scope of any one-percent assertion based on causality and stability
+alone \cite{SilvaYunes2018,Bandyopadhyay2018}. An internal phase boundary is unnecessary in pair R.
+
+\section{Can the jump itself be measured?}\label{sec:inverse}
+
+We now fix the low-pressure law, keep the same density scale for the
+whole catalogue, and give the observer all five observables. The
+question changes. A failure to predict $\Q$ from $(M,\Lambda)$
+would be resolved by measuring $\Q$. What ambiguity remains
+\emph{after} that measurement?
+
+\paragraph{Theorem 2 (finite catalogues).}
+Choose one row of Table~\ref{tab:families}. Use the indicated
+piecewise-polytropic mantle up to $p_t$, with outer density $\ep_o$.
+The reference core has inner density $1.10\ep_o$ at $p_t$ and
+thermodynamic index $\Gamma=(\ep+p)(\dif p/\dif\ep)/p=3.8$
+up to the highest listed central pressure. Above it the laws can
+share any causal continuation. Select any finite list of central pressures from the ordinary
+interval, optionally including the specified heavy star. For each
+$d\in[0,0.10]$ there exists one causal barotrope for the entire
+list with residual jump $d\ep_o$ at $p_t$ and exactly the same
+\begin{equation}
+                       M,\quad R,\quad \Lambda,\quad \I,\quad \Q
+ \label{eq:five}
+\end{equation}
+for every listed star. The alternative agrees with the mantle
+and keeps each central pressure, density and enthalpy. For a cold
+fluid with one conserved baryon species, common outer normalization
+and continuous chemical potential, it can also preserve each
+nonrotating baryon number. The selected stars have no unstable
+radial mode in the barotropic problem with the interface conditions of Ref.~\cite{Pereira2018} (\vs{9}).
+The ordinary stars remain in the class of Theorem~1.
+
+\begin{table}[!htb]
+ \caption{The two reference families. Central labels are
+ $A_c=25p_c/[11(\ep_c+p_c)]$. Each ordinary interval contains a
+ $1.4\,\Ms$ star. Heavy masses are conservative brackets in
+ solar units.}
+ \label{tab:families}
+ \begin{ruledtabular}
+ \begin{tabular}{lcccc}
+ Mantle & $p_t/\ep_o$ & Ordinary $A_c$ & Heavy $A_c$ & Heavy mass\\
+ \hline
+ H4 & 0.0095 & $[.221,.225]$ & .36 & $[2.075,2.079]$\\
+ SLy & 0.038 & $[.310,.314]$ & .56 & $[2.020,2.024]$
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+The order of choices matters. One first specifies the finite list.
+A single replacement law then fits that list. A different list may
+require a different replacement. No one pair of laws is asserted
+to agree on a whole mass--radius sequence. For these catalogues every
+estimator of the sharp fractional jump has a worst absolute error
+of at least five percentage points. The continuous alternative still
+has a region of rapid density change. The theorem concerns the
+discontinuous part alone.
+
+\paragraph{How to keep one star fixed.}
+Replace most or all of the jump by a narrow continuous rise in
+density over a small pressure range $\delta$. Since
+Eq.~(\ref{eq:responses}) contains no density derivative, changing
+density by a finite amount in a vanishing pressure range changes
+the data at the cut by a vanishing amount. To make the change
+\emph{exactly} zero we adjust the core higher up in pressure.
+There are seven data to restore at $p_t$ when enthalpy and baryon
+number are included. Seven changes in the density law suffice
+only if their effects there are independent.
+
+Section S7 proves this independence. An impulse in the density law
+at a chosen pressure changes the seven data in one direction.
+Moving the impulse through a small central annulus produces a set
+of directions spanning all seven dimensions. The first nonzero
+determinant coefficient has a strict sign for the central states
+in Table~\ref{tab:families}. Seven smooth changes on disjoint
+pressure intervals can therefore replace the impulses.
+
+\paragraph{How to keep all the stars fixed.}
+Order the distinct central pressures. A change made between the
+first two is invisible to the first star. A change between the
+second and third leaves the first two untouched. For each star
+there is room just below its central pressure for seven adjustments
+that spare its predecessors. The matrix of responses is block
+triangular with invertible diagonal blocks. The implicit function
+theorem now restores all the data simultaneously for sufficiently
+small positive $\delta$. The single adjusted function of pressure
+is the desired new equation of state. Causality, radial stability
+and the ordinary profile bounds require separate checks
+(Sections S8 and S9). This argument supplies no lower bound on
+$\delta$ common to all lists.
+
+\section{A layer of finite thickness}\label{sec:example}
+
+How thin must the replacement be? The local existence argument
+might require a layer so narrow that it has little physical
+meaning. We therefore solved a separate finite problem for the
+SLy mantle and central labels $0.312$ and $0.560$.
+The two stars have, to the precision shown,
+\begin{align}
+ (M/\Ms,R/{\rm km})&=(1.399558,11.67580),\nonumber\\
+                 &\phantom{=}(2.021832,11.48127).\nonumber
+\end{align}
+Their respective triples $(\Lambda,\I,\Q)$ are
+$(301.024,11.5246,5.0523)$ and $(21.9957,6.5337,2.2619)$.
+
+For the first continuous replacement the rise occupies
+$\delta/p_t=0.22$ and $\dif p/\dif\ep>0.05$ in the altered core.
+All five quantities in Eq.~(\ref{eq:five}) agree exactly for both
+stars. Enthalpy and baryon number change slightly. A second
+replacement with $\delta/p_t=0.04$ and $\dif p/\dif\ep>0.01$
+restores those two data as well. In both cases an interval
+fixed-point argument encloses a common set of coefficients
+(\vs{10}). The heavy star serves as a simultaneous matching
+constraint. We use Theorem~1 only for the lighter star.
+
+\begin{figure}[!htb]
+ \centering\includegraphics[width=.99\columnwidth]{figures/fig2.pdf}
+ \caption{Two fixed equations of state can agree exactly at two stars
+ and disagree in between. (a) The sharp reference and the start of
+ the continuous replacement with $\delta/p_t=0.22$. Smaller adjustments
+ occur at higher pressures. (b) Numerical differences at equal mass
+ with these laws held fixed. Rings mark the two exact matches.
+ The joining segments guide the eye.}
+ \label{fig:layer}
+\end{figure}
+
+A given pressure interval has different radial widths in the
+two stars. Hydrostatic balance fixes the lapse ratio across the
+layer by $\Delta\ln\sqrt{-g_{tt}}=\int_{p_t}^{p_t+\delta}
+\dif p/(\ep+p)$ from inside to outside. For the wider replacement
+this ratio is about $1.00748$ in both stars. In the heavy star
+the same lapse change occurs over a smaller fraction of the
+radius because $g=\dif\ln\sqrt{-g_{tt}}/\dif\ln r$ is larger there.
+The corresponding radial thicknesses are about 239 and 125 metres.
+
+Holding these two laws fixed also exposes the role of the catalogue.
+At $1.675\,\Ms$ the continuous replacement has a radius about
+$1.86$ metres smaller and a tide about $0.167\%$ smaller than
+the sharp law (Fig.~\ref{fig:layer}). This numerical test distinguishes
+these particular laws in principle. It makes no claim about the
+detectability of the difference.
+
+\section{Discussion}\label{sec:scope}
+
+A tide can constrain a star tightly even when a detailed inference
+about the matter remains impossible. Both conclusions turn on the
+same subtraction in Eq.~(\ref{eq:cut}). It makes the response to a
+shell simple enough to compare over a range of densities. It also
+makes the data at a fixed pressure insensitive to the width of a
+thin transition in the zero-width limit. Restoring those data by
+small adjustments elsewhere requires the separate rank calculation.
+
+The profile bounds are sufficient conditions in a specified fluid
+model. We have neither inferred the fraction of real stars satisfying
+them nor bounded errors from rapid rotation, anisotropy, material
+stresses or a dynamical tide. For the inverse problem, a lower bound
+on the sound speed throughout the transition, or restrictions on the
+allowed variation of the high-density law, could limit the available
+adjustments. A measurement that probes the dynamics of the interface
+would pose a different inverse problem.
+
+\paragraph{Verification.}
+The accompanying Verification Appendix separates the analytical
+argument, interval certificates and numerical illustrations.
+A Lean~4 development \cite{Lean4,Mathlib} checks parts of the
+comparison and restoration arguments under explicit hypotheses.
+The stellar model, the interval calculations and the radial
+stability proof remain outside the Lean kernel.
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+\end{document}

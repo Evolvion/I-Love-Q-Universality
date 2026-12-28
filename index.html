@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="citation_doi" content="10.5281/zenodo.25663214">
+  <meta name="description" content="Simulate two neutron stars with identical external responses and different interior density transitions. Read the proof of the I–Love–Q prediction bounds.">
+  <meta name="referrer" content="no-referrer">
+  <title>I–Love–Q universality · Jan Vorel</title>
+  <link rel="stylesheet" href="guide/style.css?v=2">
+  <link rel="stylesheet" href="guide/guide.css">
+  <script defer src="guide/actions.js"></script>
+  <script defer src="guide/material.js"></script>
+  <script defer src="guide/solver.js"></script>
+  <script defer src="guide/app.js?v=2"></script>
+  <script defer src="guide/sources.js"></script>
+  <script defer src="guide/proof.js"></script>
+  <script defer src="guide/review.js"></script>
+  <script defer src="guide/navigation.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2.8h9l5.5 5.5V21H5zM14 3v6h5M8.8 12H16m-7.2 4H15"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="18" cy="6" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10 0 5-6-5-6M14 4l-4 16"/></symbol>
+  </svg>
+<a class="skip" href="#top">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="8" ry="15" transform="rotate(45 18 18)"/>
+        <path d="M7.4 28.6 28.6 7.4"/><circle cx="23.3" cy="12.7" r="3" fill="#b14b23" stroke="none"/>
+      </svg>
+      I–Love–Q
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="#experiment">Simulator</a>
+      <a href="#prediction">Prediction</a>
+      <a href="#proof">Proof guide</a>
+      <a href="letter.html">Read paper</a>
+      <a href="#review">Lean</a>
+      <a href="appendix.html">Appendix</a>
+    </nav>
+    <div class="utilities">
+      <details class="cite-paper">
+        <summary aria-label="Cite this paper">Cite</summary>
+        <div class="citation-panel">
+          <div class="row"><h2>Cite this paper</h2><button class="citation-close" aria-label="Close citation" hidden>×</button></div>
+          <p id="citation-text">Vorel, J. (2026). I–Love–Q universality and the limits of resolving density jumps in neutron stars. Zenodo. Preprint. <a href="https://doi.org/10.5281/zenodo.25663214" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25663214</a></p>
+          <button class="outline" data-copy="citation-text" hidden><svg aria-hidden="true"><use href="#copy"/></svg>Copy citation</button>
+          <pre id="citation-bib">@misc{vorel2026universality,
+  author = {Vorel, Jan},
+  title = {{I-Love-Q} universality and the limits of resolving density jumps in neutron stars},
+  year = {2026},
+  month = dec,
+  publisher = {Zenodo},
+  note = {Preprint},
+  doi = {10.5281/zenodo.25663214},
+  url = {https://doi.org/10.5281/zenodo.25663214}
+}</pre>
+          <div class="citation-tools">
+            <button class="outline" data-copy="citation-bib" hidden><svg aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+            <button class="link" id="save-bib" hidden><svg aria-hidden="true"><use href="#download"/></svg>Download .bib</button>
+          </div>
+        </div>
+      </details>
+      <a class="tg-pdf" href="I-Love-Q-Universality.pdf" target="_blank" rel="noopener">Paper PDF</a>
+    </div>
+  </div>
+</header>
+<main id="top" class="wrap" tabindex="-1">
+  <div id="simulation">
+  <section class="intro">
+    <div>
+      <p class="kicker">Jan Vorel <span>26 December 2026</span></p>
+      <h1>Can a star hide <em>a density jump?</em></h1>
+    </div>
+    <div class="lead">
+      <p>A sharp jump and a continuous layer can give two stars exactly the same mass, radius, tidal response, moment of inertia and spin quadrupole. Change the mass to see when the difference reappears.</p>
+      <p><a href="letter.html">Read the paper</a> <span>·</span> <a href="#proof">Follow the proof</a> <span>·</span> <a href="https://zenodo.org/records/25663214" target="_blank" rel="noopener" aria-label="View the preprint on Zenodo">Zenodo&nbsp;↗</a></p>
+    </div>
+  </section>
+  <noscript>The simulator and interactive guides need JavaScript. Read the <a href="letter.html">paper</a> and <a href="appendix.html">complete derivations</a> directly in HTML.</noscript>
+  <section id="experiment" class="experiment" aria-labelledby="ex-title">
+    <figure class="star">
+      <figcaption class="overline"><span>Inside the star</span><span class="model" id="model">SLy mantle</span></figcaption>
+      <svg id="cross" viewBox="0 0 540 368" role="img" aria-labelledby="crossTitle crossDesc">
+        <title id="crossTitle">Two stellar interiors at one mass</title>
+        <desc id="crossDesc">The left half has a density discontinuity. The right half has a continuous transition layer.</desc>
+        <defs>
+          <radialGradient id="warm" fx=".48" fy=".47"><stop stop-color="#fff3c1"/><stop offset=".43" stop-color="#f6ad70"/><stop offset=".72" stop-color="#af5336"/><stop offset="1" stop-color="#482d30"/></radialGradient>
+          <radialGradient id="cool"><stop stop-color="#fff5ce"/><stop offset=".45" stop-color="#91d9cb"/><stop offset=".8" stop-color="#287d83"/><stop offset="1" stop-color="#123946"/></radialGradient>
+          <radialGradient id="halo"><stop offset=".63" stop-color="#988875" stop-opacity=".25"/><stop offset="1" stop-color="#214453" stop-opacity="0"/></radialGradient>
+          <clipPath id="left"><rect width="270" height="368"/></clipPath>
+          <clipPath id="right"><rect x="270" width="270" height="368"/></clipPath>
+          <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#95b5bd" opacity=".22"/></pattern>
+        </defs>
+        <rect width="540" height="368" fill="url(#grid)"/>
+        <g transform="translate(270,182)">
+          <circle r="219" fill="url(#halo)"/>
+          <circle r="167" fill="none" stroke="#47616a" stroke-dasharray="1 5"/>
+          <circle r="155" fill="none" stroke="#37545c"/>
+        </g>
+        <g clip-path="url(#left)">
+          <circle cx="270" cy="182" r="143" fill="url(#warm)"/>
+          <g id="shellL"></g>
+          <circle id="jump" cx="270" cy="182" r="111" fill="none" stroke="#ffedd9" stroke-width="1.6"/>
+        </g>
+        <g clip-path="url(#right)">
+          <circle id="diskR" cx="270" cy="182" r="143" fill="url(#cool)"/>
+          <g id="shellR"></g>
+          <circle id="ramp" cx="270" cy="182" r="110" fill="none" stroke="#c3fff4" stroke-width="3"/>
+        </g>
+        <path d="M270 25V339" stroke="#0f252d" stroke-width="1.4"/>
+        <path d="M101 182H439" stroke-width=".7" stroke="#f5f2ea" opacity=".38" stroke-dasharray="2 5"/>
+        <g fill="none" stroke="#e4ddd0" stroke-width="1">
+          <circle cx="270" cy="182" r="143" clip-path="url(#left)"/>
+          <circle id="edgeR" cx="270" cy="182" r="143" clip-path="url(#right)"/>
+          <path id="lineL"/><path id="lineR"/>
+        </g>
+        <circle id="pinL" r="3.1" fill="#ffe1c1"/><circle id="pinR" r="3.1" fill="#a5f8ee"/>
+        <text x="20" y="58" fill="#ffbc91">Sharp</text><text x="20" y="76" fill="#fff">10% jump</text>
+        <text x="520" y="58" text-anchor="end" fill="#97e2d6">Continuous</text>
+        <text x="520" y="76" text-anchor="end" fill="#fff" id="layerText"></text>
+        <text x="270" y="362" text-anchor="middle" fill="#c5d5d9" class="small">Common radial scale · Schematic colours</text>
+      </svg>
+      <div class="statline">
+        <div><small>Layer thickness</small><strong id="width">—</strong></div>
+        <div><small>Fraction of radius</small><strong id="fraction">—</strong></div>
+        <div><small>Clock ratio</small><strong id="clock">—</strong></div>
+      </div>
+    </figure>
+    <div class="control">
+      <div class="overline"><span>Compare at equal mass</span><button class="reset" id="reset">Reset</button></div>
+      <h2 id="ex-title" class="screen">Compare stellar responses</h2>
+      <div class="mass"><label for="slider">Star mass</label><output id="mass" for="slider">1.399558 M☉</output></div>
+      <input id="slider" type="range" min="0" max="622" value="0" step="1" aria-describedby="steps">
+      <div class="masslabels" id="steps">
+        <button data-pos="0" aria-pressed="true">Light match</button>
+        <button data-pos="276" aria-pressed="false">Try 1.675 M☉</button>
+        <button data-pos="622" aria-pressed="false">Heavy match</button>
+      </div>
+      <fieldset>
+        <legend>Continuous layer</legend>
+        <div class="switch">
+          <label><input type="radio" name="layer" value="SLy22" checked><span>Wide &nbsp;·&nbsp; Δp / p<sub>t</sub> = 22%</span></label>
+          <label><input type="radio" name="layer" value="SLy04"><span>Narrow &nbsp;·&nbsp; Δp / p<sub>t</sub> = 4%</span></label>
+        </div>
+      </fieldset>
+      <table class="results">
+        <caption class="screen">Results of the numerical integrations for the two equations of state</caption>
+        <thead><tr><th>Quantity</th><th class="clay">Sharp</th><th class="teal">Continuous</th><th>Change</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        <strong id="verdict">Solving the two stars…</strong><p id="interpretation"></p>
+      </div>
+    </div>
+  </section>
+  <details class="explain"><summary>How to read this experiment</summary>
+    <div class="explaintext">
+      <p>Each half is a separate spherical solution. The marker on the left shows the sharp transition. The bright band on the right spans the pressure interval where the continuous law replaces the jump. Its width is drawn to radial scale. Faint circles mark increments of 5% of the enclosed mass. The surface radii can also differ.</p>
+      <p>Δp / p<sub>t</sub> is a pressure interval divided by the transition pressure. Choose either continuous law and slide the mass. Each law stays fixed across the whole comparison. The clock ratio is the lapse at the outer edge divided by that at the inner edge. The same pressure interval has a different radial thickness in a different gravitational field.</p>
+      <p>Λ measures the response to a static tide, Ī the resistance to spin acceleration and Q̄ the spin-induced quadrupole. Changes are continuous minus sharp, divided by sharp, except for radius in metres. The browser integrates the structure and projected perturbation equations. Rounding can display zero for a small difference. Only the indicated endpoint matches have an existence proof. <a href="appendix.html#s10">Read S10 ↗</a></p>
+    </div>
+  </details>
+  <section id="prediction" class="section">
+    <p class="eyebrow">The forward bound</p>
+    <h2>What can <em>one tide predict?</em></h2>
+    <p class="description">For a defined class of stars, the tidal response predicts Ī within 0.55% and Q̄ within 0.99%. The condition compares each shell’s density with the average density inside it. Here is the test for the continuous model above.</p>
+    <div class="pair">
+      <figure class="profile">
+        <figcaption>Local density / enclosed mean</figcaption>
+        <svg id="chart" viewBox="0 0 500 218" role="img" aria-label="Density ratio of the selected continuous model and the required density floor"></svg>
+        <div class="key"><span>Chosen profile</span><span>Required floor</span></div>
+      </figure>
+      <aside class="pred">
+        <p id="grade" class="status"></p><p id="profileText"></p>
+        <table>
+          <caption id="lambda"></caption>
+          <thead><tr><th>Response</th><th>Calculated</th><th>Predicted</th><th>Error</th></tr></thead>
+          <tbody id="estimates"></tbody>
+        </table>
+        <p class="note">Error is prediction divided by calculated response minus one. The profile also needs ⅛ ≤ A ≤ 9⁄16. Sampling in a browser cannot certify a continuum.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="next-reading" aria-label="Continue your review">
+    <div><p class="eyebrow">From model to proof</p>
+      <h2>Follow <em>the argument</em></h2>
+      <p class="description">Start with the five numbers the core passes to the mantle. Follow them to the prediction bounds or see how two different interiors can preserve them.</p></div>
+    <div class="paths">
+      <a href="letter.html">Read the annotated paper <span>→</span></a>
+      <a href="#proof">Walk through the proof <span>→</span></a>
+      <a href="#review">Inspect the Lean statements <span>→</span></a>
+      <a href="appendix.html">Read the verification appendix <span>→</span></a>
+    </div>
+  </section>
+  </div>
+  <section id="proof" aria-label="Proof guide" hidden></section>
+  <section id="review" aria-label="Lean review" hidden></section>
+</main>
+<footer><div class="wrap bar"><span>Jan Vorel &nbsp; · &nbsp; I–Love–Q universality</span>
+  <a href="Verification.pdf" target="_blank" rel="noopener">Appendix PDF ↗</a>
+  <a href="#review/reproduce">Reproduce the results</a>
+  <a href="https://github.com/Evolvion/I-Love-Q-Universality" target="_blank" rel="noopener">GitHub ↗</a>
+  <a href="#top" id="back-top">Back to top ↑</a>
+</div></footer>
+</body></html>

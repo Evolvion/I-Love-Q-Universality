@@ -1,0 +1,22 @@
+inputs:
+  A22_int: 1.0
+  R_start: 0.0004
+  eos_name: eos.csv
+  final_epsilon: .inf
+  initial_epsilon: 200.0
+  resolution_in_NS_M: 0.001
+  resolution_in_NS_R: 0.001
+  single_epsilon: 700.0
+  wb11_c: 0.1
+options:
+  eps_sequence: true
+  output_format: csv
+  stable_branch: false
+  zero_stopping_condition: true
+outputs:
+  compute_all: false
+  compute_inertia: false
+  compute_love: true
+  compute_mass_and_radius_correction: false
+  compute_quadrupole: false
+  local_functions: false

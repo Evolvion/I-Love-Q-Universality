@@ -1,0 +1,630 @@
+\input{layout}
+\begin{document}
+\partpage{1}{The data transmitted through a shell}
+\emph{Verification appendix to I--Love--Q universality and the limits of resolving density
+jumps in neutron stars.}\quad Jan Vorel\quad \href{mailto:jan.vorel@evolvion.com}{jan.vorel@evolvion.com}
+
+The forward bound occupies S1--S4. Section S5 checks specific stellar models and
+S6 gives the two obstructions. Sections S7--S9 prove the finite-catalogue
+statement. S10 treats the explicit layers. S11 explains the scope of the Lean proof.
+File names are relative to the repository. The master verification instructions are in
+\pathsrc{REPRODUCE.md}.
+
+\sub{Background and regular branch}
+Use the paper's notation, with $D=r\,\dif/\dif r$, $f=1-2z$, $s=z+P$,
+$g=s/f$, $\alpha=ag$, $P=4\pi r^2p$ and $A_e=4\pi r^2\ep$.
+Thus $a=(A_e+P)/s$ and $b=P/s$. Hydrostatic equilibrium gives
+\begin{align}
+ Dz&=A_e-z,& DP&=2P-(A_e+P)g,& D\nu&=2g, \nonumber\\
+ Dg&=g[a+2b-1+(a-2)g],&
+ Db&=b(3-a-2b)-ag(1-b),&D\ln j&=-\alpha .
+\end{align}
+Set $N=(rj\varpi)^2$, $m_0=2\alpha/3$, $n_0=\eta^2/6$.
+In the Hartle metric convention of the paper the forced pair satisfies
+\begin{align}
+ Dh_2&=(a+2b-2-2g)h_2-2v_2/s+
+ N\left[g(m_0+n_0)+(m_0-n_0)/(2s)\right],\nonumber\\
+ Dv_2&=-2g h_2+(1+g)N(m_0+n_0).
+\end{align}
+Deleting the forcing gives the homogeneous system. Normalize its regular solution
+by $h_H/r^2\to\text{positive constant}$. Taking the derivative of
+$U=v_H/h_H$ and subtracting the homogeneous direction from the forced pair gives
+\[
+ Y=D\ln h_H=a+2b-2-2g+2t,\qquad
+ DU=-2g-UY,\qquad D\ln N=2-2\alpha+2\eta .
+\]
+Combining these identities yields the three equations in the paper. In particular
+$D(v_2-Uh_2)$ has no separate $h_2$ term. The regular limits are $t\to1/2$,
+$\eta\sim4(A_e+P)/5$, and $B\sim(A_e+P)/6$. Section S2 ensures that
+$h_H$ retains its sign.
+
+\sub{What crosses a jump}
+At a positive pressure crossing, $s,f$ are positive. The first-order metric system
+has bounded, piecewise continuous coefficients. Thus the state has one trace,
+although its derivative may have two. In particular, with brackets denoting outer
+minus inner, $[Y]=[A_e]/s$. For matching at $p=0$ use the vacuum trace of
+$Y$ or the continuous $U$. This argument assumes a barotropic equilibrium
+interface without a surface stress tensor.
+
+\sub{Surface basis}
+Let $c=M/R$, $X_e=1/c-1$ and
+$Q_2(X)=\tfrac14(3X^2-1)\ln[(X+1)/(X-1)]-\tfrac32X$.
+In the order $(h,v)$ the decaying and growing solutions at $R$ are
+\[
+ (h_K,v_K)=((X_e^2-1)Q_2''(X_e),-2Q_2'(X_e)),\qquad
+ (h_T,v_T)=(f_R/c^2,-2(1-c)/c).
+\]
+The decaying to growing amplitude ratio is
+$(U_R h_T-v_T)/(v_K-U_R h_K)$. The rotational particular pair there is
+$(1+1/c,-1)J_{\rm spin}^2/R^4$. These normalizations fix the factors in S2.
+
+\partpage{2}{A signed remainder in general relativity}
+Set $\mathcal D=v_K-U_R h_K$ and $Z_T=fU+2z(1-z)$.
+Matching $\varpi_R=\Omega-2J_{\rm spin}/R^3$ and
+$D\varpi_R=6J_{\rm spin}/R^3$ and using S1 gives
+\begin{equation}
+ \I=\frac{\eta_R}{(6+2\eta_R)c^3},\quad
+ \Lambda=\frac{8Z_T(R)}{15c^2\mathcal D},\quad
+ \Q=1+\frac{8c^4}{5\mathcal D}
+       \left[\frac{36B_R}{\eta_R^2}+1-t_R(1+c)\right].
+\end{equation}
+
+\sub{A compact region for the sign calculation}
+Nonincreasing mean density gives $A_e\le3z$, hence $0\le b\le1$ and
+$b\le a\le3-2b$. Along a regular solution,
+\[
+ 0<g\le4-2b,\qquad 0<t<2+2g,\qquad 0<\eta\le kg,\qquad k=12/5 .
+\]
+Indeed, at the three respective upper faces the rates of excess are
+\begin{align*}
+ D(g+2b)&=4(3-2b)(a-3+2b),\\
+ D(t-2g)&=-4a-8b-4ag-16bg,\\
+ D(\eta-kg)&=g[(4-k)(a-3+2b)-8b+k(2-k)g].
+\end{align*}
+Each is nonpositive. At zero the two response rates are $2/f$ and $4\alpha$.
+Near the regular centre $\eta/g\to(4/5)(3-2b_c)$ and $b_c>0$.
+Apply scalar comparison in the stated order on compact annuli. A positive
+initial gap from a locally Lipschitz upper face remains positive by the
+linear bound on its rate of decrease. This also prevents a first pole.
+At the surface the strict $t$ inequality gives $Z_T(R)>0$.
+For every $0<c<1/2$, $0<h=c/(1-c)<1$. Both series in S4 converge
+with positive terms, so $h_K,v_K>0$ and $\mathcal D=v_K+ct_R h_K>0$.
+
+\sub{The pressure correction}
+Write $\ell=-2t-2-2\eta+2\alpha$, $\chi=1+\eta/3$,
+$J_*=1-t(1+s+5b/(4-3b))$ and $E=3B+\eta^2J_*/12-\chi^2 Z_T$.
+The forcing $F$ of the paper gives the exact identity
+\[
+ \mathcal R=DE-\ell E=3F+(D-\ell)(\eta^2J_*/12-\chi^2 Z_T),\qquad
+ (\Q-1)\I^2-\Lambda=\frac{8E(R)}{15c^2\mathcal D\chi_R^2}.
+\]
+Put $\rho=\eta/(kg)$ and $d_f=1/f$. Multiply $\mathcal R$ and $\alpha g+P$
+by $d_f^2(4-3b)^2/g$. The resulting polynomials are separately affine in
+$a$ and $t$. At both endpoints of each, set $g=(4-2b)\xi$. Bisect $b,\rho$
+at $1/2$ and convert the powers on each unit cube to Bernstein coefficients.
+Of 2,784 coefficient pairs, 78 vanish together. All other weight coefficients
+are positive and the coefficient ratios lie between $39019012/145374075$ and
+$8084/75$. Positivity of the basis proves
+$\tfrac14(\alpha g+P)\le\mathcal R\le108(\alpha g+P)$.
+
+Set $K=(h_H/g)/(h_H(R)/g_R)$ and $W=(r/R)^3j(\varpi/\Omega)^2 K$.
+Then $D\ln W=-\ell$, $W_R=1/\chi_R^2$ and $WE\to0$ at the centre.
+Integration gives
+\[
+ (\Q-1)\I^2-\Lambda=\frac8{15c^2\mathcal D}\int_0^R W\mathcal R\,\dif\ln r>0 .
+\]
+The positive integral uses the specified interior extension of the surface gap.
+Attributing a fraction of that gap to a particular shell depends on this choice.
+\code{python3 theory/sign.py}
+\partpage{3}{Comparison at fixed tide}
+Use $t=-U/s$, $v=g/\eta$, and $L=36Bv^2/g$. In the interior $g,\eta>0$.
+From the response equations,
+\begin{align}
+ Dv&=v(D\ln g+3+\eta-\alpha)-4av^2,\nonumber\\
+ DL&=L(\ell+2D\ln v-D\ln g)+36v^2 F/g .
+\end{align}
+After cancelling $\eta=g/v$ the $L$ rate is affine in $L$, and quadratic
+in $v$ at fixed $L,t$ and background. Its quadratic coefficient is
+$24a(1+g-Ug+t/2)\ge0$. At fixed state the entire unscaled vector field
+is affine in $q$, including $Dy,DA$. Every contact calculation below applies
+to that field before any positive endpoint-specific rescaling.
+
+\sub{The two density values}
+For $q=q_0$ or $1$ write $q=m_0 w^k/n$ within the relevant row of the
+profile test. Here $m_0$ is local to this calculation. The triples $(m_0,k,n)$
+are $(1+34y,4,1+40y)$, $(1+9w^4,9,1)$, and $(1,0,1)$ for the upper
+endpoint. Use $P_w=w^{12}$, $W_w=1-P_w$, $B_0=5+6P_w$,
+$U_0=AB_0/5$, $\gamma=P_w U_0/5=u/(1+u)$ and $p_k=w^{12-k}$.
+Then $Z=U_0W_w(1-\gamma)$ and $g=U_0W_w(1+2\gamma)$.
+The depth rate is polynomial after multiplying by $nw^{11-k}$,
+\begin{align*}
+ G_k&=(3m_0w^k-n)(1+2Z),\\
+ J_k&=W_w(1+2\gamma)[5m_0(1-\gamma)+nU_0p_k]-3p_k(n-m_0w^k),\\
+ 12nw^{11-k}Dy&=W_w[p_k G_k+(1-2\gamma)J_k].
+\end{align*}
+The bracket is positive on the panels, so $y$ increases through the seam.
+At $w=3/4$ the density must satisfy one of the two closed rows. This excludes
+a trajectory that could otherwise remain on the seam. Applying the adjacent
+conditions almost everywhere suffices, since the seam is then crossed once.
+
+\sub{The first contact test}
+For $0\le y\le2^{-13}$ start with intervals centred on
+$(1/2,v_c,15v_c/2)$, where $v_c=5/12+11A/30$ at the current $A$.
+The three half-widths are $0.0037,0.0028,0.025$. Check inward motion
+relative to the moving centres. The bottom of the first polynomial panel
+contains this set. On each panel use $t=T(y,A,X)$ and check $T_X>0$,
+$T>0$ and $0<V_-<V_+$ for $0\le X\le1$. With
+$\mathcal A h=h_yDy+h_A DA$ and $S=Dt-\mathcal A T$, require
+$S>0$ at $X=0$ and $S<0$ at $X=1$. Hence $DX=S/T_X$.
+For each remaining boundary $b'=h(y,A,X)$, where $b'$ denotes $v$ or $L$,
+test the sign of
+\[
+             (Db'-\mathcal A h)T_X-h_X S .
+\]
+The sign must be positive at a lower face and negative at an upper face. For an $L$ face the
+maximum of $DL$ over $v$ occurs at an endpoint. For a lower bound subtract
+$6a(1+g-Ug+t/2)(V_+-V_-)^2$ from the smaller endpoint value of $DL$
+\emph{before} multiplying by $T_X$. This bounds the gap below the chord.
+
+The strict signs persist locally on compact interior intervals. Integrate the gap
+inequality to forbid exit, first for $t,v$. For $DL=a_L L+b_L$, each remaining
+gap $G=L-L_-$ or $L_+-L$ has $DG-a_LG>0$ separately. The integrating
+factor preserves both, without assuming that $L_-\le L_+$ at unreachable
+states. The end slices coincide. Pass by continuity through each density
+interface and to the surface.
+
+\partpage{4}{From interval signs to observable errors}
+The proposed witness \pathsrc{theory/mechanism/profile/one_sided.txt.gz}
+contains no evidence of validity on its own. Its five polynomial fields must pass
+the sign tests in S3, cover the whole depth range and reproduce adjacent slices.
+
+\sub{Interior representation}
+There are 96 panels and degrees $(8,8,20)$ in normalized depth, $A$ and tide.
+Depth edges use units of $2^{-20}$, with endpoints $128$ and $2^{20}$ and
+a break at $2^{18}$. Map each panel linearly to $Y\in[-1,1]$.
+The other coordinates are $(32A-11)/7$ and $2X-1$. Coefficients are
+integers in units of $2^{-52}$. In depth, interpolate the two end slices linearly.
+For order $j\ge2$ add the stored coefficient times
+$T_j(Y)-T_{j\bmod 2}(Y)$, where $T_j$ now denotes a Chebyshev polynomial.
+The correction vanishes at both ends.
+
+The primary calculation uses bounded integer tensors with a shared power of
+two and an outward error. Products use $2T_iT_j=T_{i+j}+T_{|i-j|}$,
+and every discarded weight is charged to the error. A box passes only if the
+constant term exceeds the sum of absolute nonconstant coefficients and the
+error, after choosing the required sign. Inconclusive boxes are subdivided.
+The second calculation uses GMP integers. Both checked 2,532 signs in 88,366
+nodes to maximum depth 17. They share the input witness and the algebraic
+problem, so agreement cannot detect an incorrect physical convention.
+
+\sub{Exterior matching}
+At $y=1$, set $c=A/(1+2A)$, $h=c/(1-c)$ and $\mathcal D_s=\mathcal D/c^4$.
+Expanding $Q_2$ in S1 gives $h_K=(1-h^2)h^3F_H$ and $v_K=h^4F_V$, with
+\begin{align*}
+ F_H&=\sum_{j=3,5,\ldots}(j+1)\frac{j-1}{j+2}h^{j-3},&
+ F_V&=\sum_{j=3,5,\ldots}2\frac{j-1}{j+2}h^{j-3},\\
+ \mathcal D_s&=\frac{F_V+t(1-2c)F_H/(1-c)}{(1-c)^4},&
+ \Lambda&=\frac{8[2(1-c)-(1-2c)t]}{15c^5\mathcal D_s},\\
+ \I&=\frac{A}{(6v+2A)c^3},&
+ \Q&=1+\frac{8(L/A+1-t(1+c))}{5\mathcal D_s}.
+\end{align*}
+For Theorem 1, $h=A/(1+A)\le9/25<2/5$. The tail beyond $j=45$ in either
+series is bounded by
+$(2/5)^{44}[48/0.84+0.32/0.84^2]<3\cdot10^{-16}$.
+For fixed $A,X$, inertia decreases with $v$ and quadrupole increases with
+$L$. Thus each predicted log error needs only the two corresponding endpoints.
+The first enclosure uses affine forms with outward binary64 bounds. The second
+uses real balls and the closed exterior solution.
+
+\begin{center}\small
+\begin{tabular}{lrrcc}
+\toprule
+Representation & Rectangles & Depth & $|\ln(\widehat I/\I)|$ & $|\ln(\widehat Q/\Q)|$\\
+\midrule
+Series & 369,084 & 26 & $<0.00548$ & $<0.00985$\\
+Closed form & 4,496 & 17 & $<0.00507$ & $<0.009795$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For either prediction ratio $\xi$, $|\ln\xi|<b$ implies $|\xi-1|<e^b-1$.
+Even the first bounds yield
+$0.00549504$ and $0.00989868$ as strict upper bounds. The driver requires
+round-to-nearest, gradual underflow and no reassociation or fused contraction.
+\code{python3 theory/mechanism/verify_unified.py --section forward}
+Repeat with \pathsrc{integer} and \pathsrc{surface} for the two arithmetic checks.
+\partpage{5}{Which profiles satisfy the assumptions?}
+\sub{Continuous ranges of central density}
+The labels specify exact piecewise-polytropic approximations with
+$p=K\rho^\Gamma$ and $\ep=a_\rho\rho+p/(\Gamma-1)$ within each segment.
+The intersections of the pressure powers fix the crust joins. Choose offsets
+to keep $\ep$ continuous. Central intervals use \emph{rest} density in units of
+$10^{15}\ {\rm g\,cm^{-3}}$. Conversion constants are fixed in the model files.
+\begin{center}
+\begin{tabular}{lcc@{\qquad}lcc}
+\toprule
+Law & Lower & Upper & Law & Lower & Upper\\
+\midrule
+SLy & .765 & 1.060 & WFF1 & .976 & 1.240\\
+APR4 & .815 & 1.045 & AP3 & .680 & .850\\
+ENG & .690 & .910 & WFF2 & .840 & 1.080\\
+H4 & .485 & .730 & WFF3 & .910 & 1.370\\
+MPA1 & .612 & .750 & FPS & .950 & 1.480\\
+MS1 & .386 & .479 & MS1b & .403 & .488\\
+ALF2 & .564 & .822 & ALF4 & .770 & .980\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval integrations cover every central density in each range, including
+the centre, segment crossings and surface tail. The lower endpoints have
+$M<1.2\,\Ms$ and the upper ones $M>1.6\,\Ms$. Continuity gives coverage at
+each intermediate mass. See \pathsrc{theory/mechanism/CERTIFICATE.md} and
+\pathsrc{validation/POLYTROPES.md} for details and negative tests.
+\code{python3 theory/mechanism/verify_unified.py --section models}
+
+\sub{A separate tabulation experiment}
+The LALSuite 8.0.2 check uses 146 distinct input tables. Membership refers to
+the specified interpolation and truncation rules. The intermediate cases use geometric means of adjacent target pressures.
+Two interval runs agree on all profile classifications. A miss means either response exceeds its error budget.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Cases & Total & Inside & Misses inside & Misses outside\\
+\midrule
+Target masses & 802 & 554 & 0 & 15\\
+Intermediate pressures & 656 & 498 & 0 & 6\\
+Grid endpoints & 146 & 0 & 0 & 58\\
+\midrule
+Total & 1,604 & 1,052 & 0 & 79\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate numerical stress test sampled 13,878 piecewise-linear configurations.
+All 1,942 passing its sampled profile screen met both prediction targets.
+A finite screen can miss an excursion between samples. These counts carry
+no population weights.
+
+\sub{External numerical example}
+The selected public row is number 2,415 of sequence
+\pathsrc{chi_mean_field_vacuum_value_394_698955266}. Rotation was disabled
+in the released table. We used its $\Lambda$ for the prediction, and ran QLIMR
+v1.0.0 separately with rotation enabled at the stated central density. The latter
+reproduced the released tide to $2.4\times10^{-6}$ relative. A profile certificate
+for another interpolation of the same knots cannot certify the QLIMR interpolant.
+See \pathsrc{validation/public_case/README.md} for the selection and comparisons.
+
+\partpage{6}{A lower bound on any prediction error}
+For each of two pairs, take the member with smaller $\Q$ to have
+$\ep=1+p$ in its own units. Each higher-$\Q$ member also starts with
+$\ep=1$ at $p=0$. Piecewise slopes below are squared sound speeds,
+$c_s^2=\dif p/\dif\ep$. Both laws in each pair have a surface density drop.
+
+\sub{The continuous interior, R}
+Take $p_j=0.08j$ for $0\le j\le24$. On $[p_j,p_{j+1}]$ set
+$c_s^2=0.017(j+4)$, joining $\ep$ continuously. Use $p_c=1.92$
+and continue with $c_s^2=1$ above it. At $p=0.48$ the upper member has
+$q<0.7341$ against $q_0>0.7369$. Theorem 1 therefore does not apply to it.
+
+\sub{The discontinuous interior, J}
+Set $\ep=1+p/0.36$ until $p=0.16$, then
+$\ep=3.23+(p-0.16)/0.68$ up to $p=0.34$.
+Continue with $c_s^2=1$ and no further jump. Take $p_c=0.73$. The outer trace
+at the jump has $q<0.4121$ against $q_0>0.6872$.
+
+\sub{Existence by bracketing}
+Let subscript $b$ denote the high member, $a$ the low one. The pressure
+intervals below are for $a$. The two endpoint evaluations satisfy
+$\Lambda_a(p_{\rm left})>\Lambda_b>\Lambda_a(p_{\rm right})$ in each row.
+The enclosures of $\Q_a$ cover \emph{every} central pressure in the bracket.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Quantity & R & J\\
+\midrule
+$\Lambda_b$ & $[155.7566564,155.7566567]$ & $[191.5122252,191.5122255]$\\
+$p_c$ bracket & $[.25307981,.25307982]$ & $[.23736852,.23736854]$\\
+$\Q_b$ & $[4.1666705,4.1666706]$ & $[4.4395672,4.4395674]$\\
+$\Q_a$ & $[4.0756794,4.0757273]$ & $[4.3508261,4.3510354]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Regular dependence on central pressure gives equality of the tides somewhere
+in each bracket. Overlap of two output intervals by itself would be insufficient.
+If $a,b$ now denote the positive values of $\Q$, an error limit $e$ requires a
+common prediction in both $[a(1-e),a(1+e)]$ and $[b(1-e),b(1+e)]$.
+Intersection requires $e\ge(b-a)/(b+a)$. Substituting the smallest $b$ and
+largest $a$ gives more than $1.103\%$ for R and $1.007\%$ for J.
+
+\sub{Restoring physical units}
+Scaling both density and pressure by $k$ scales mass and radius by $k^{-1/2}$.
+The dimensionless observables are unchanged. Fix each density scale once to
+give $1.6\,\Ms$ for R and $1.4\,\Ms$ for J. On the high and low laws of R
+the models at dimensionless pressures $8$ and $0.5$ then exceed $2.108$ and
+$2.214\,\Ms$ respectively. For J the pressures $4$ and $1.4$ give masses above
+$2.099$ and $2.458\,\Ms$. These are witnesses of support, without a search for
+a maximum mass. Section S9 specifies the radial test.
+
+The calculation uses interval propagation on the linear pressure segments
+and checks both the endpoint signs and the whole bracket. Refinement repeats
+the enclosure at another order. No common crust is imposed in this section.
+\code{python3 theory/mechanism/verify_unified.py --section limits --refined}
+\partpage{7}{Why independent adjustments exist}
+\sub{The seven central variables}
+In this section scale pressure and energy density by the star's central energy
+density $\ep_c$. Let $c_0=p_c/\ep_c$ denote the central pressure in those
+units, $s_0=c_0+1/3$, $x=4\pi\ep_c r^2$ and $D=2x\,\dif/\dif x$.
+Use the seven regular variables
+\[
+ Y=\left(\frac{z/x-1/3}{s_0},\frac{p-c_0}{s_0},
+ \frac{U}{x s_0},\frac{\eta}{x},\frac Bx,H_d,b_N\right),
+ \qquad H_d=\int_{p}^{c_0}\frac{\dif p'}{\ep(p')+p'} .
+\]
+For a single conserved baryon density $n$, use
+$\mu=(\ep_{\rm phys}+p_{\rm phys})/n$ with common mantle normalization,
+$\dif\ln\mu=\dif p/(\ep+p)$ and continuous $\mu$ across phase boundaries.
+With no surface sheet of baryons, define
+\[
+ N_B=\int_0^r\frac{4\pi s^2n(s)}{\sqrt{f(s)}}\dif s,\qquad
+ b_N=\frac{\mu N_B\sqrt f}{4\pi\ep_c r^3}.
+\]
+The last two equations are $DH_d=g$ and
+$Db_N=\ep+p-[3+x(\ep+p)/f]b_N$, with $b_N(0)=(1+c_0)/3$.
+They follow from $D\ln\mu=-g$ and $D\ln\sqrt f=g-x(\ep+p)/f$.
+The remaining five rates follow by substituting the displayed coordinates in S1
+and the paper. Their full expressions are in \pathsrc{theory/RANK.md}.
+
+\sub{The determinant}
+Add $s_0u(p)$ to the dimensionless density. Along the reference solution
+let $J_Y$ be the state Jacobian of the log-radius field, and $G_0$ its derivative
+with respect to $u$. Put $G_{i+1}=(D-J_Y)G_i$. The reference central core is
+analytic. Subtract the central values to obtain
+$2xY'=J_0Y+O(x+|Y|^2)$ in the shifted state. The central eigenvalues are
+$0,-3,-5,-5,-5,0,-3$. Variation of constants with kernel
+$t^{-J_0/2}/(2t)$ at $tx$ maps a ball of $O(x)$ analytic functions into
+itself and is contractive for small radius. The factor $O(tx)$ absorbs
+possible logarithms. This selects the regular series.
+
+A unit triangular column operation replaces column $i$ by
+$\prod_{j=1}^{i}(D-J_Y-\lambda_j)G_0$ with
+$(\lambda_1,\ldots,\lambda_6)=(3,5,2,7,4,9)$. The orders factored out of
+the seven columns are $0,0,1,1,2,2,3$. The remaining constant determinant
+vanishes. Computing through order four in the original columns gives
+\[
+        \det(G_0,\ldots,G_6)=d_7x^{10}+O(x^{11}).
+\]
+Density feedback alters $J_Y$ by a matrix $G_0v^\top$ and therefore only adds
+earlier columns. Both versions give the same coefficient. A second derivation
+uses pressure as the independent variable (\pathsrc{theory/BARYONS.md}).
+
+For constant $\Gamma$, let $\beta=1/\Gamma$. The polynomial
+$-c_0^6d_7$ has bidegree $(19,6)$. On $1/18\le c_0\le1$ and the three
+$\beta$ intervals with edges $0,1/4,1/2,1$, all 420 Bernstein coefficients
+exceed $1/2500$. This gives $d_7<0$ throughout the required range. The Lean
+proof checks the polynomial bound. The derivation from the field is separate.
+\code{python3 theory/mechanism/verify_unified.py --section rank}
+Repeat with \pathsrc{symbolic} for the calculation at fixed pressure.
+
+\partpage{8}{One matter law for a finite catalogue}
+\sub{Moving a perturbation}
+Fix a reference star. Transport the linearized density input from an interior
+point to a later fixed radius by the fundamental matrix $\Phi$. Its successive
+log-radius derivatives with respect to the input point are $\Phi G_i$.
+If a covector annihilated the transported input throughout a sufficiently small
+central annulus, it would annihilate all seven columns at an interior point.
+The determinant in S7 and invertibility of $\Phi$ rule this out. The directions
+therefore span. Select seven points and replace point inputs by smooth bumps
+of unit integral and disjoint compact support. Continuity preserves independence.
+Strictly monotone reference pressure makes these fixed functions of pressure.
+At zero amplitudes, moving the pressure argument contributes no first-order term.
+
+Flow to the positive-pressure section $p=p_t$, taking the inner trace for the
+reference law. Since $Dp=-(\ep+p)g<0$, changing sections from fixed radius
+to fixed pressure is a local diffeomorphism. The seven independent outputs are
+now $(r,z,U,\eta,B,H_d,b_N)$. If baryon number is not requested, dropping
+its row preserves independence of the six remaining rows.
+No derivative of the surface radius at zero pressure enters this argument.
+
+\sub{The triangular derivative}
+Remove repeated central pressures and order the rest,
+$p_t=p_0<p_1<\cdots<p_N$. For star $i$ choose its seven controls inside
+$(p_{i-1},p_i)$, arbitrarily close to but separated from $p_i$. Stars of
+lower central pressure never sample them. The derivative of the $7N$ section
+data with respect to the $7N$ amplitudes is block lower triangular with
+invertible diagonal blocks. All the control functions add to a single
+$\ep(p)$ in common physical units. Rescaling each block from the units of
+S7 preserves rank.
+
+\sub{The change near the transition}
+Return to the common density scale. Let $\ep_+(p_t)=1.10\ep_o$. For a
+chosen dimensionless residual jump $d\in[0,0.10]$, replace the inner phase on
+$[p_t,p_t+\delta]$ by
+\begin{equation}
+ \ep_{d,\delta}(p)=\ep_+(p)-(0.10-d)\ep_o
+             \left[1-\frac{p-p_t}{\delta}\right] .
+\end{equation}
+Choose $\delta$ smaller than the distance to the first support. The added
+slope is nonnegative. Strict causal slack holds on the unchanged core where
+the compactly supported controls act. Hence the adjusted law is causal for small
+amplitudes, with possible slope changes at joins.
+
+In fractional layer position the projected pressure equations have a common
+factor $\delta$ and no density derivative. The transfer tends to identity with
+its first state and amplitude derivatives. It extends smoothly through zero
+width by continuing the analytic inner law locally, also for signed widths as a
+mathematical parameter. At zero width and zero amplitudes the target is met
+for every $d$. The derivative above is independent of $d$ there. The implicit
+function theorem and compactness of the $d$ interval yield a common positive
+range of widths for this fixed list.
+
+Identical section data give identical mantle solutions by uniqueness. Matching
+$b_N$ fixes the enclosed baryon number since $\mu,r,f$ agree there. The same
+mantle supplies the same remaining baryons. Matching $H_d$ also fixes the
+central enthalpy. No conditioning estimate uniform in the list follows.
+\partpage{9}{Radial stability and profile membership}
+\sub{Zero-frequency factorization}
+We use the perfect-fluid barotropic radial problem, with the adiabatic response
+of the equilibrium law within each phase. In common density units $\ep_0$ let
+$H=\ep+p$, $\kappa=\dif\ep/\dif p$ and $N_m=-\tfrac12\ln f+3\nu/2$.
+The regular zero-frequency solution $\zeta\sim r^3$ obeys
+\[
+ P_s=\frac{\ep_0 H e^{N_m}}{\kappa r^2},\qquad
+ Q_s=\frac{\ep_0 H e^{N_m}}{r^4}(g^2+4g-2P/f),\qquad
+ F_s=P_s\zeta',\quad F_s'=-Q_s\zeta .
+\]
+Primes denote ordinary radial derivatives. Within a phase, substitution gives
+\[
+ P_s(\psi')^2-Q_s\psi^2
+ =P_s\zeta^2[(\psi/\zeta)']^2+(\psi^2F_s/\zeta)' .
+\]
+The rapid-conversion condition has continuous flux and
+$[\zeta]=\sigma F_s$ with $\sigma>0$. Adding the interface energy
+$[\psi]^2/\sigma$ to the two boundary terms gives
+$(\zeta_o\psi_i-\zeta_i\psi_o)^2/(\sigma\zeta_i\zeta_o)$.
+For slow conversion $\zeta$ and the trial displacement are continuous and
+the boundary terms cancel. The central term vanishes. A positive regular
+solution and flux give a nonnegative outer term at every interior cutoff.
+Taking the limit for finite-energy trial fields excludes negative squared radial
+frequencies. This is a sign result, with no claimed frequency gap.
+
+\sub{The singular slope of a narrow layer}
+Use $W_s=(\zeta/r^3)/(e^{-N_m}F_s/\ep_0)$,
+$S=\av/3+p$, the outward parameter $v_s$, $a_s=-\dif p/\dif v_s$ and
+$b_s=-\dif\ep/\dif v_s$. The regular central value is $\kappa_c/(3H_c)$.
+\[
+ \frac{\dif W_s}{\dif v_s}=\frac{b_s}{gH^2}
+ +\frac{a_s}H\left(\frac H S+2-\frac3g\right)W_s
+ +a_s\left(g+4-\frac{2p}S\right)W_s^2 .
+\]
+For $U_s=W_s-1/(gH)$ the equation becomes
+\[
+ \frac{\dif U_s}{\dif v_s}=a_s\left[
+ (g+4-2p/S)U_s^2+
+ \frac{gH/S+4g+5-4p/S}{gH}U_s+
+ \frac{1+2g}{g^2HS}\right].
+\]
+The term involving $b_s$ has cancelled. A rapid jump leaves $U_s$ continuous.
+In fractional layer position $a_s=\delta$ and $g,H,S$ stay separated from zero.
+On a bounded neighbourhood of the limiting solution the shifted drift is
+$O(\delta)$, so the solution stays there for small $\delta$. The limiting
+change in $W_s$ plus the residual rapid jump is
+$(1/H_o-1/H_i)/g_t$, precisely the reference change. A slow residual jump
+omits the positive discrete increment. Scalar comparison preserves the ordering.
+
+The reference checks keep $W_s$ finite and positive through the core and
+mantle to a cutoff. A first zero of the flux would force a pole. In the final
+crust a separate inward inequality keeps $H W_s<1000$. Strict interior
+comparisons persist for small changes and the matched mantle has the same
+background. For the ordinary stars the two density traces satisfy the profile
+test strictly. The layer interpolates between them up to a uniformly vanishing
+error. Away from the layer the centre is unchanged before the first support,
+the remaining compact core has strict margins and the mantle agrees exactly.
+\code{python3 theory/mechanism/verify_unified.py --section mantles}
+\partpage{10}{Two explicit finite layers}
+\sub{Matter between the adjusted pressures}
+In units of $\ep_o$, take $p_t=0.038$ and the SLy mantle. The core is
+\[
+ \ep_+(p)=\left(1.10-\frac{5p_t}{14}\right)(p/p_t)^{5/19}
+           +\frac{5p}{14}.
+\]
+Use the two central pressures determined by $A_c=0.312,0.560$.
+The sharp model, a continuous layer of width $0.22p_t$ and another of width
+$0.04p_t$ share those pressures. Each layer removes the jump as in S8.
+Above it use two pressure bands, one ending at each central pressure.
+On each band add a quadratic spline in the linearly normalized coordinate
+$(p/p_t)^{5/19}$. The spline vanishes at both ends. The knots, coefficients,
+indices of the varied coefficients and their proposed shifts are supplied in
+\pathsrc{theory/mechanism/layers/SLy22.txt} and \pathsrc{SLy04.txt}.
+
+\sub{An existence check independent of the fit residual}
+For each star match the data at the same positive pressure $p_t$.
+Let $a=a_0+\rho u$, $\|u\|_\infty\le1$, denote the active spline coefficients
+near the numerical proposal. There are ten active coefficients in the first
+case and fourteen in the second. Enclose the simultaneous discrepancy as
+$\mathcal F(u)=r+C u+e(u)$ with $|e_i(u)|\le E_i$ on the entire cube.
+On each integration slab use the reference polynomial and the polynomial
+responses to the active directions. Bound the differential residual, the
+propagated initial enclosure and the nonlinear remainder on that slab.
+The central regular singularity is handled by its regular series. The
+calculation is detailed in \pathsrc{theory/mechanism/transition/README.md}.
+
+For a numerical preconditioner $Q_*$, bound each component of
+$u-Q_*\mathcal F(u)$ by
+\[
+ |(Q_*r)_i|+\sum_j|(\mathrm{Id}-Q_*C)_{ij}|+\sum_j |(Q_*)_{ij}|E_j .
+\]
+A bound less than one also implies invertibility of $Q_* C$. By Brouwer's
+theorem there is a zero inside the cube. This argument proves existence
+without proving uniqueness. The following numbers bound the largest row.
+\begin{center}\small
+\begin{tabular}{lccrr}
+\toprule
+$\delta/p_t$ & Matches per star & Core $c_s^2$ & Degree 32, $\rho=10^{-18}$ & Degree 34, $\rho=10^{-19}$\\
+\midrule
+$0.22$ & 5 & $>0.05$ & $1.28\times10^{-8}$ & $6.62\times10^{-11}$\\
+$0.04$ & 7 & $>0.01$ & $1.01\times10^{-6}$ & $1.60\times10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the wider layer the central enthalpy changes by about
+$-2.22\times10^{-6}$ and $+5.24\times10^{-7}$, respectively. Total baryon
+number decreases in both. The narrower replacement preserves both quantities.
+The sound-speed lower bounds refer only to the altered core.
+
+\sub{Numerical checks on the two examples}
+The direct metric integration gives radial widths $238.54,125.27$ m for the
+first layer and $44.40,23.41$ m for the second. These and the equal-mass
+differences in Fig.~2 are numerical illustrations. The exact matches are zeros
+inside the coefficient boxes. We use the decimal centres only for illustrations.
+\code{python3 theory/mechanism/verify_unified.py --section layers --refined}
+
+\partpage{11}{What the formal proof establishes}
+The Lean 4 package is a separate formalization of mathematical implications.
+An input that appears as a hypothesis of a Lean theorem must still be justified
+for the physical model. The following map identifies the boundary.
+
+\sub{The projected equations and sign}
+\pathsrc{Universality.Flow.project} removes the arbitrary homogeneous
+component. The scalar identities in the same module rewrite the projected rates.
+\pathsrc{Universality.signed} uses a positive source, a continuous integrating
+factor construction across finitely many joins and the boundary identification
+to deduce the strict inequality. The derivation from Einstein's equations,
+the flow bounds and the 2,784 coefficient pairs of S2 remain external.
+
+\sub{The profile test and the prediction limits}
+\pathsrc{Universality.Flow.endpoints} reduces the affine contact test to its
+endpoints. \pathsrc{Flow.chord} bounds the quadratic remainder. \pathsrc{Universality.Tube} handles
+comparison and concatenation with explicit regularity and contact assumptions.
+\pathsrc{Universality.Surface.forward} converts a verified route and its
+surface tests into the observable bounds. The kernel does not certify the
+96 panels, their connection to the physical solution or either exterior
+interval evaluation. \pathsrc{Universality.equal_tide} combines a continuous
+crossing and the R or J enclosures with the minimax obstruction. The pressure
+bracket and the stellar enclosures are inputs.
+
+\sub{Catalogue restoration}
+\pathsrc{Universality.Rank.lower} proves the polynomial inequality over the
+full rectangle in S7. The coefficient-generation scripts link its explicit
+polynomial to the series recurrence. \pathsrc{Universality.Directions} uses
+a determinant expansion, transport and localization hypotheses to prove
+independence. \pathsrc{Universality.Restoration.hide} uses this local information
+and the pressure ordering to restore a finite list with a common adjustment.
+Analyticity, differentiability of the stellar map, its derivative and control
+supports, as well as openness of the physical restrictions, require S7--S9.
+\pathsrc{Universality.Number.coordinate} checks the scaled baryon equation.
+\pathsrc{Universality.Layer.eliminate} checks the cancellation of the singular
+density slope. The pulsation problem and the numerical verification of the
+example stars are separate.
+
+\sub{Reproduction and trust}
+Run the build inside \pathsrc{lean/}. The audit inspects project declarations
+including generated auxiliary ones. It permits only propositional extensionality,
+classical choice and the quotient axiom. The named entry points, their actual
+types and the pinned toolchain are part of the repository. No audit count
+measures the fraction of the astrophysical argument formalized.
+\code{make -C lean formal}
+
+For a physics review, first compare the metric and matching conventions of S1
+with the desired fluid model. Then review the calculations in S2--S4 and the
+existence argument of S7--S10 separately. A failure of the profile certificate
+would remove the forward error guarantee. The construction matching a finite
+list of observables does not require the numerical predictor.
+\end{document}

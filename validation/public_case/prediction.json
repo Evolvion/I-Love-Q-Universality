@@ -1,0 +1,14 @@
+{
+  "sequence": "chi_mean_field_vacuum_value_394_698955266",
+  "n_sequences": 1956,
+  "source": "qlimr_output/chi_mean_field_vacuum_value_394_698955266/observables.csv",
+  "row_one_based": 2415,
+  "n_rows": 5515,
+  "last_considered_row": 4766,
+  "eps_MeV_fm3": 350.37758822,
+  "R_km": 12.939233818,
+  "M_solar": 1.3997357081,
+  "Lambda": 651.93034232,
+  "I_prediction": 14.0824992493,
+  "Q_prediction": 6.4379085329
+}
