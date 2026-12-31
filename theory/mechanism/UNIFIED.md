@@ -42,6 +42,8 @@ The direction of prediction matters. There is no assertion of an exact functiona
 
 ## Why the same condition controls both observables
 
+The upper bound on $q$ controls the enclosed **mean** density. It permits a local outward increase of density as long as all bounds remain satisfied. Admission alone gives no radial stability or causality claim. The [comparison design](../../validation/DESIGN.md) and [additional polytropic intervals](../../validation/POLYTROPES.md) distinguish numerical selection from the subsequent test of the fixed rule.
+
 The [projected equations](../PROOF.md#1-interior-equations) remove derivatives of the density, even at a discontinuity. At a fixed background and response state each radial rate is affine in $q$. This includes the tidal coordinate, frame dragging and the driven quadrupole. After the tide is used as a coordinate, bound the two remaining responses at that **same** tide. The largest possible outward rate across any comparison boundary then occurs at one of just two local densities, $q_0$ or 1. This is the reason the proof can cover arbitrary histories, without assuming that each history resembles a fitted equation of state.
 
 The [detailed verification](CERTIFICATE.md#1-why-the-two-density-endpoints-suffice) gives the common derivation, central limits, coordinates, contact signs, chord error and exterior identities. The following steps explain how the comparison closes.

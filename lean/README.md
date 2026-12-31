@@ -1,6 +1,6 @@
 # Lean proof map
 
-The [paper](../I-Love-Q-Universality.pdf) uses analytical arguments, computer-assisted inequalities and numerical examples. This package formalizes selected mathematical steps of the first two. Each theorem states the inputs still required from outside Lean. [S11](../Verification.pdf#page=11) summarizes the boundary.
+The [paper](../I-Love-Q-Universality.pdf) uses analytical arguments, computer-assisted inequalities and numerical examples. This package formalizes selected mathematical steps of the first two. Each theorem states the inputs still required from outside Lean. [S11](../I-Love-Q-Universality.pdf#page=18) summarizes the boundary.
 
 ## Build and inspect
 

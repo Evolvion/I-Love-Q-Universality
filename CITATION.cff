@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "For the scientific results, cite the Zenodo preprint. For a computational check, also record the Git commit you used."
+message: "The preferred citation identifies the original preprint. For this unified revision and its computational checks, also record the Git commit used."
 title: "I–Love–Q universality and the limits of resolving density jumps in neutron stars"
 authors:
   - family-names: Vorel
@@ -16,4 +16,4 @@ preferred-citation:
   year: 2026
   doi: "10.5281/zenodo.25663214"
   url: "https://zenodo.org/records/25663214"
-  notes: "Zenodo preprint dated 26 December 2026, with a separate verification appendix."
+  notes: "Original two-PDF edition of 26 December 2026. The unified manuscript and computational sources are separate from this deposit."

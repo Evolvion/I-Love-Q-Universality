@@ -56,6 +56,12 @@ $$
 $$
 In particular the density derivative is absent. Across an interface $z,P,\eta,U,B$ are continuous and $Y_{\rm out}-Y_{\rm in}=(A_{\rm out}-A_{\rm in})/s$. The same rule is needed at a finite surface density. This follows by continuous matching of the first-order metric variables, or as the limit of a thin continuous transition at positive $s,f$. The regular expansions give $t\to1/2$, $\eta\sim 4(A+P)/5$, and $B\sim(A+P)/6$. Bounded $t$ gives bounded $Y$ away from the centre, so $h_H$ retains its positive sign.
 
+### Relation to the four response equations
+
+Use a subscript K for [Kyutoku (2025), Eqs. (10), (18), (20), (23) and (26)](https://arxiv.org/pdf/2503.00098). The regular solution has $w_{\rm K}=\eta$, $f_{\rm K}=-U=st$ and $\widetilde q_{\rm K}=j^2B$. Indeed, substituting $-U$ in the auxiliary Riccati equation gives the same radial derivative and regular central limit. The forced numerator $v_2+f_{\rm K}h_2$ then equals $v_2-Uh_2$. With the lapse convention $\nu=2\nu_{\rm K}$ the remaining difference in normalization is the factor $j^2$.
+
+Kyutoku already removes the arbitrary homogeneous amplitude. Identifying the auxiliary function with the tidal direction supplies $y_{\rm K}=Y=a+2b-2-2g+2t$ on each smooth phase. This gives the tidal variable algebraically and closes the three first-order equations. Use the appropriate trace of $Y$ at a discontinuity.
+
 ## 2. Exterior normalization and the boundary scalar
 
 Use $X=1/c-1$ and

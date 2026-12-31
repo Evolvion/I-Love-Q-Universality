@@ -6,6 +6,7 @@ VERIFY := $(PYTHON) -B theory/mechanism/verify_unified.py
 check:
 	$(PYTHON) -B checks/verify.py
 	$(PYTHON) -B validation/archived.py
+	$(PYTHON) -B validation/j_branch.py
 	$(PYTHON) -B validation/public_case/compare.py
 	$(PYTHON) -B guide/material.py --check
 	$(PYTHON) -B guide/sources.py --check

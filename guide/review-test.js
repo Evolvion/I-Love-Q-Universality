@@ -39,7 +39,7 @@ assert.equal(locate("Flow.L10000000"),null);
 assert.equal(locate("__proto__"),null);
 assert.equal(locate("Flow.noSuchClaim"),null);
 for(const t of topics)assert.ok(locate(t.id),t.id);
-for(const [doc,tex,count,math] of [["letter","article",60,133],["appendix","appendix",36,389]]){
+for(const [doc,tex,count,math] of [["letter","article",75,166],["appendix","appendix",39,426]]){
   const html=read(doc+".html"),source=read("paper/"+tex+".tex");
   const rows=JSON.parse(html.match(/<script id="commentary" type="application\/json">(.*?)<\/script>/s)[1]);
   const edition=html.match(/data-edition="([0-9a-f]{64})"/)[1];
@@ -55,6 +55,8 @@ for(const [doc,tex,count,math] of [["letter","article",60,133],["appendix","appe
     assert.ok(steps[r.appendix-1],r.id);
     if(r.lean)assert.ok(locate(r.lean),r.lean);
     if(r.paper)assert.ok(docs.letter.has(r.paper),r.paper);
+    if(r.id==="s"+r.appendix)assert.equal(steps[r.appendix-1].pdfPage,r.page);
+    assert.ok(html.includes('id="'+r.id+'" data-page="'+r.page+'"'));
   }
   for(const m of html.matchAll(/href="index.html#review\/([^"]+)"/g))
     assert.ok(m[1]==="reproduce"||locate(m[1]),m[1]);
@@ -69,6 +71,7 @@ for(const [doc,tex,count,math] of [["letter","article",60,133],["appendix","appe
   const md=reviewMarkdown("Title",edition,rows,notes.get);
   assert.ok(md.includes(value)&&md.includes("~~~~")&&md.includes(doc+".html#"+first.id));
   assert.ok(md.includes("paper/"+tex+".tex")&&!md.includes(rows[1].src));
+  assert.ok(md.includes("I-Love-Q-Universality.pdf#page="+first.page));
   const draft=emailDraft("jan.vorel@evolvion.com","Title",first,"Question & α + β?");
   const mail=new URL(draft.url);
   assert.equal(mail.protocol,"mailto:");

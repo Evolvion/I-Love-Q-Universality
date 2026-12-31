@@ -1,6 +1,6 @@
 // Separate surface proof for the one-sided class. No tensor, affine form,
 // split-log formula or exterior series truncation from the first verifier.
-#include "transition/ball.hpp"
+#include "ball.hpp"
 #include <map>
 #include <tuple>
 

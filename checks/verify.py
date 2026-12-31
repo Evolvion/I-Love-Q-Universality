@@ -14,7 +14,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PREPRINT = 'https://zenodo.org/records/25663214'
 sys.path.insert(0, str(ROOT))
-from build import DOCS, DOI, signature
+from build import PDF, DOI, signature, appendix_pages
+from pypdf import PdfReader
 from validation.public_case.selection import protocol
 from theory.mechanism.verify_unified import SHA
 
@@ -23,14 +24,14 @@ def inputs():
     protocol()
     path = ROOT/'theory/mechanism/profile/one_sided.txt.gz'
     assert hashlib.sha256(gzip.decompress(path.read_bytes())).hexdigest() == SHA
-    for name, pages in DOCS.values():
-        signature(ROOT/name, pages)
+    signature(ROOT / PDF)
+    assert r'\input{appendix}' in (ROOT / 'paper/article.tex').read_text()
     source = (ROOT/'paper/appendix.tex').read_text()
     assert re.findall(r'\\partpage\{(\d+)\}', source) == [str(i) for i in range(1, 12)]
     assert DOI in (ROOT/'paper/references.bib').read_text()
     assert DOI in (ROOT/'README.md').read_text()
     assert DOI not in (ROOT/'CITATION.cff').read_text(), 'A companion DOI cannot identify this paper'
-    print('PASS. Frozen rule, witness, two PDFs, appendix sections and companion citation.')
+    print('PASS. Frozen rule, witness, unified PDF, appendix sections and companion citation.')
 
 
 class Page(HTMLParser):
@@ -63,6 +64,14 @@ def links():
         doc.close()
         documents[path] = doc
         refs.extend((path, url) for url in doc.refs)
+    pdf = PdfReader(ROOT / PDF)
+    sections = appendix_pages(pdf)
+    for name in ('letter.html', 'appendix.html'):
+        pages = dict(re.findall(r'id="([\w-]+)" data-page="(\d+)"', (ROOT / name).read_text()))
+        assert pages and all(0 < int(p) <= len(pdf.pages) for p in pages.values())
+        if name == 'appendix.html':
+            for n, p in sections.items():
+                assert int(pages[f's{n}']) == p, f'S{n} PDF target is stale'
     page = documents[front]
     assert page.preprint_link, 'Missing Zenodo preprint link in the guide'
     assert f']({PREPRINT})' in (ROOT/'README.md').read_text()
@@ -91,8 +100,8 @@ def links():
             target = ref.fragment.split('/', 1)[0] if path == front else ref.fragment
             assert target in documents[path].ids, (src, url)
         if path.suffix == '.pdf' and ref.fragment:
-            pages = dict(DOCS.values())[path.name]
-            assert ref.fragment in {f'page={i}' for i in range(1,pages+1)}, url
+            assert path.name == PDF
+            assert ref.fragment in {f'page={i}' for i in range(1, len(pdf.pages)+1)}, url
         count += 1
     print(f'PASS. {count} local references across the site and repository, including S1–S11.')
 
@@ -118,16 +127,101 @@ def targets(row, fields):
     return abs(pi/i-1)<.0055, abs(pq/q-1)<.0099
 
 
+def polytropes():
+    """Reconcile the six S5 exclusions and both partial admissions with the log."""
+    data = ROOT / 'validation/results/polytropes.txt'
+    records = {}
+    for line in data.read_text().splitlines():
+        if ' cells ' not in line:
+            continue
+        law, sign, lo, hi, *_ = line.split()
+        if sign == 'p':  # physical checks across the unclassified gaps
+            continue
+        assert sign in {'+', '-'} and (law, sign) not in records
+        records[law, sign] = f'{int(lo)/1000:.3f}--{int(hi)/1000:.3f}'
+    source = (ROOT / 'paper/appendix.tex').read_text()
+    table = source.split(r'\sub{Intervals outside', 1)[1]
+    rows = table.split(r'\midrule', 1)[1].split(r'\bottomrule', 1)[0].strip()
+    outside = {law for law, sign in records if sign == '-'}
+    assert outside == {'H3', 'ALF3', 'PAL6', 'BGN1H1', 'GS1', 'GNH3'}
+    for row in rows.splitlines():
+        law, inside, excluded = [s.strip() for s in row.removesuffix(r'\\').split('&')]
+        outside.remove(law)
+        assert excluded == records[law, '-']
+        assert inside == records.get((law, '+'), '---')
+    assert not outside
+    print('PASS. S5 interval table matches the archived polytrope classifications.')
+
+
+def browser_inputs():
+    """Distinguish a few rounding bits from a changed EOS or export."""
+    from guide.material import check, render
+    inputs = {'pressures': [1e-55, 0.038]}
+    text = render(inputs)
+    check(render({'pressures': [math.nextafter(1e-55, 0.0), 0.038 * (1 + 1e-15)]}), inputs)
+    for bad in (text.replace('1e-55', '0.0'), text.replace('0.038', '0.03800001'),
+                text.replace('0.038', 'NaN'), text.replace('pressures', 'pressure'),
+                text.replace('stellarMaterial', 'other'), render({'pressures': [1e-55]})):
+        try:
+            check(bad, inputs)
+        except ValueError:
+            continue
+        raise AssertionError('Changed browser inputs passed the roundoff check')
+    print('PASS. Browser coefficient roundoff, small pressures and export structure.')
+
+
+def tabulation(rows):
+    """Recompute the S5 table and the separate interpolant slope diagnostic."""
+    source = (ROOT / 'paper/appendix.tex').read_text()
+    section = source.split(r'\sub{A separate tabulation experiment}', 1)[1]
+    body = section.split(r'\midrule', 1)[1].split(r'\bottomrule', 1)[0]
+    printed = [[s.strip() for s in line.removesuffix(r'\\').split('&')]
+               for line in body.splitlines() if '&' in line]
+    fixed = [r for r in rows if r['group'] == 'fixed']
+    masses = sorted({r['target'] for r in fixed}, key=float)
+    samples = [('$' + mass + r'\,\Ms$', [r for r in fixed if r['target'] == mass]) for mass in masses]
+    samples.extend([('All target masses', fixed),
+                    ('Intermediate pressures', [r for r in rows if r['group'] == 'between']),
+                    ('Grid endpoints', [r for r in rows if r['group'] == 'endpoint']),
+                    ('Total', rows)])
+    for (label, sample), cells in zip(samples, printed, strict=True):
+        n = len(sample)
+        inside = sum(r['screen'] == 'inside' for r in sample)
+        misses = Counter(r['screen'] for r in sample if r['passBoth'] == '0')
+        expected = [label, f'{n:,}', f'{inside:,}', f'{100*inside/n:.1f}',
+                    str(misses['inside']), str(misses['outside'])]
+        assert cells == expected, (cells, expected)
+
+    slopes = []
+    for r in rows:
+        maximum = float(r['cs2max'])
+        assert math.isfinite(maximum) and maximum > 0
+        assert str(int(maximum <= 1 + 1e-8)) == r['causal_segments']
+        if maximum > 1 + 1e-8 and r['screen'] == 'inside':
+            slopes.append((r['eos'], maximum))
+    screened = [r for r in rows if r['causal_segments'] == '1']
+    assert len(screened) == 1348 and sum(r['screen'] == 'inside' for r in screened) == 898
+    assert len(slopes) == 154
+    assert Counter(law for law, v in slopes if v > 2) == {'ALF2':9, 'SQM1':5, 'SQM2':7, 'SQM3':9}
+    assert {round(v, 5) for _, v in slopes if v <= 2} == {1.00011, 1.00300}
+    extreme = [v for _, v in slopes if v > 2]
+    assert (round(min(extreme), 3), round(max(extreme), 3)) == (2.247, 3.211)
+    print('PASS. S5 coverage by mass and segment slopes. 898 of 1,348 slope-screened stars inside.')
+
+
 def models():
     data = ROOT/'validation'
     groups = Counter()
     laws = set()
     with gzip.open(data/'results/tables.csv.gz','rt') as f:
-        for r in csv.DictReader(f):
-            passed = targets(r, ('Ibar','Qbar'))
-            assert passed == tuple(r['pass'+k]=='1' for k in ('I','Q'))
-            laws.add(r['eos'])
-            groups[r['group'], r['screen'], all(passed)] += 1
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        passed = targets(r, ('Ibar','Qbar'))
+        assert passed == tuple(r['pass'+k]=='1' for k in ('I','Q'))
+        assert all(passed) == (r['passBoth'] == '1')
+        laws.add(r['eos'])
+        groups[r['group'], r['screen'], all(passed)] += 1
+    tabulation(rows)
     assert len(laws) == 146
     expected = Counter()
     for group,total,inside,miss in [('fixed',802,554,15),('between',656,498,6),('endpoint',146,0,58)]:
@@ -159,4 +253,6 @@ if __name__ == '__main__':
     inputs()
     links()
     arithmetic()
+    polytropes()
+    browser_inputs()
     models()

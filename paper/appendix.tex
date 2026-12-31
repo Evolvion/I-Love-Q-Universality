@@ -1,14 +1,13 @@
-\input{layout}
-\begin{document}
+\onecolumngrid
+\startverification
 \partpage{1}{The data transmitted through a shell}
-\emph{Verification appendix to I--Love--Q universality and the limits of resolving density
-jumps in neutron stars.}\quad Jan Vorel\quad \href{mailto:jan.vorel@evolvion.com}{jan.vorel@evolvion.com}
 
-The forward bound occupies S1--S4. Section S5 checks specific stellar models and
-S6 gives the two obstructions. Sections S7--S9 prove the finite-catalogue
-statement. S10 treats the explicit layers. S11 explains the scope of the Lean proof.
-File names are relative to the repository. The master verification instructions are in
-\pathsrc{REPRODUCE.md}.
+Sections S1--S4 derive the three response equations and certify the
+forward bound. S5 gives the model survey and S6 the two obstructions.
+S7--S9 establish the finite-catalogue result, S10 constructs two
+finite layers, and S11 specifies the scope of the Lean proof.
+File names are relative to the repository root. See \pathsrc{REPRODUCE.md}
+for dependencies and the complete verification commands.
 
 \sub{Background and regular branch}
 Use the paper's notation, with $D=r\,\dif/\dif r$, $f=1-2z$, $s=z+P$,
@@ -37,6 +36,22 @@ Combining these identities yields the three equations in the paper. In particula
 $D(v_2-Uh_2)$ has no separate $h_2$ term. The regular limits are $t\to1/2$,
 $\eta\sim4(A_e+P)/5$, and $B\sim(A_e+P)/6$. Section S2 ensures that
 $h_H$ retains its sign.
+
+\sub{Eliminating the separate tidal equation}
+In the notation of Kyutoku used in Sec.~II, $f_{\rm K}$ solves
+$D f_{\rm K}=2g-(a+2b-2-2g)f_{\rm K}-2f_{\rm K}^2/s$.
+The equation for $U$ above gives the same equation for $-U$.
+Both have regular central behaviour $s/2$ to leading order. Indeed,
+the difference of the two regular solutions solves a homogeneous
+first-order equation whose log-radius coefficient tends to $-3$.
+A nonzero difference would be singular at the centre.
+The forced combination is therefore
+$q_{\rm K}=v_2+f_{\rm K}h_2=v_2-Uh_2$. Dividing it by
+$(r\varpi)^2$ gives $\widetilde q_{\rm K}=j^2B$.
+The two conventions for the lapse satisfy $\nu=2\nu_{\rm K}$.
+The sign of the dimensional spin quadrupole is reversed, but the
+positive normalized quadrupole is the same. The identity for $Y$ gives
+the tide on each smooth phase, with the appropriate trace at a join.
 
 \sub{What crosses a jump}
 At a positive pressure crossing, $s,f$ are positive. The first-order metric system
@@ -173,11 +188,15 @@ factor preserves both, without assuming that $L_-\le L_+$ at unreachable
 states. The end slices coincide. Pass by continuity through each density
 interface and to the surface.
 
-\partpage{4}{From interval signs to observable errors}
+\sub{The certificate input}
 The proposed witness \pathsrc{theory/mechanism/profile/one_sided.txt.gz}
 contains no evidence of validity on its own. Its five polynomial fields must pass
 the sign tests in S3, cover the whole depth range and reproduce adjacent slices.
+The driver checks the SHA-256 digest of the decompressed coefficients
+before each default calculation. The required digest is
+\codehash{e213c77b89438af263ee1e62b966354934240ed5e90a50d3d7a205eac290cf95}
 
+\partpage{4}{From interval signs to observable errors}
 \sub{Interior representation}
 There are 96 panels and degrees $(8,8,20)$ in normalized depth, $A$ and tide.
 Depth edges use units of $2^{-20}$, with endpoints $128$ and $2^{20}$ and
@@ -196,6 +215,14 @@ error, after choosing the required sign. Inconclusive boxes are subdivided.
 The second calculation uses GMP integers. Both checked 2,532 signs in 88,366
 nodes to maximum depth 17. They share the input witness and the algebraic
 problem, so agreement cannot detect an incorrect physical convention.
+
+Each panel stores its two end slices first. The checker compares the
+shared coefficients exactly, rejects gaps, overlaps and panels straddling
+the seam, and verifies the central enclosure once. Every panel must pass
+the orientation and inward tests of S3. An unresolved sign precludes a
+certificate. The exterior test uses the final upper slice.
+See \pathsrc{theory/mechanism/profile/verify.cpp} and
+\pathsrc{theory/mechanism/integer_profile.cpp} for the two implementations.
 
 \sub{Exterior matching}
 At $y=1$, set $c=A/(1+2A)$, $h=c/(1-c)$ and $\mathcal D_s=\mathcal D/c^4$.
@@ -216,7 +243,7 @@ $L$. Thus each predicted log error needs only the two corresponding endpoints.
 The first enclosure uses affine forms with outward binary64 bounds. The second
 uses real balls and the closed exterior solution.
 
-\begin{center}\small
+\begin{center}
 \begin{tabular}{lrrcc}
 \toprule
 Representation & Rectangles & Depth & $|\ln(\widehat I/\I)|$ & $|\ln(\widehat Q/\Q)|$\\
@@ -257,40 +284,75 @@ ALF2 & .564 & .822 & ALF4 & .770 & .980\\
 The interval integrations cover every central density in each range, including
 the centre, segment crossings and surface tail. The lower endpoints have
 $M<1.2\,\Ms$ and the upper ones $M>1.6\,\Ms$. Continuity gives coverage at
-each intermediate mass. See \pathsrc{theory/mechanism/CERTIFICATE.md} and
-\pathsrc{validation/POLYTROPES.md} for details and negative tests.
-\code{python3 theory/mechanism/verify_unified.py --section models}
+each intermediate mass. These intervals are sufficient for coverage and
+do not establish uniqueness at a given mass.
 
-\sub{A separate tabulation experiment}
-The LALSuite 8.0.2 check uses 146 distinct input tables. Membership refers to
-the specified interpolation and truncation rules. The intermediate cases use geometric means of adjacent target pressures.
-Two interval runs agree on all profile classifications. A miss means either response exceeds its error budget.
-\begin{center}\small
-\begin{tabular}{lrrrr}
+\sub{Intervals outside the sufficient class}
+The table gives additional closed central rest-density intervals in the
+same units. Every excluded interval has an interior violation of the lower
+density bound for each of its stars. The H3 and ALF3 gaps between the
+listed intervals remain unclassified for profile membership. The exclusion
+gives no lower bound on the error of the predictor.
+\begin{center}
+\begin{tabular}{lcc}
 \toprule
-Cases & Total & Inside & Misses inside & Misses outside\\
+Law & Inside & Outside\\
 \midrule
-Target masses & 802 & 554 & 0 & 15\\
-Intermediate pressures & 656 & 498 & 0 & 6\\
-Grid endpoints & 146 & 0 & 0 & 58\\
-\midrule
-Total & 1,604 & 1,052 & 0 & 79\\
+H3 & 0.510--0.660 & 0.730--0.900\\
+ALF3 & 1.067--1.200 & 1.450--1.852\\
+PAL6 & --- & 1.120--1.950\\
+BGN1H1 & --- & 0.590--1.990\\
+GS1 & --- & 1.645--3.050\\
+GNH3 & --- & 0.500--0.771\\
 \bottomrule
 \end{tabular}
 \end{center}
-A separate numerical stress test sampled 13,878 piecewise-linear configurations.
-All 1,942 passing its sampled profile screen met both prediction targets.
-A finite screen can miss an excursion between samples. These counts carry
-no population weights.
+The additional H3 and ALF3 admitted intervals bracket masses
+$1.2$--$1.42\,\Ms$ and $1.2$--$1.24\,\Ms$, respectively.
+See \pathsrc{theory/mechanism/CERTIFICATE.md} and
+\pathsrc{validation/POLYTROPES.md} for the central comparisons, endpoint
+mass enclosures and exclusion witnesses.
+\code{python3 theory/mechanism/verify_unified.py --section models}
+
+\clearpage
+\sub{A separate tabulation experiment}
+Of the 146 LALSuite 8.0.2 tables, only those supplying a given mass enter its denominator. Two
+interval runs agree on membership for the interpolation in \pathsrc{validation/DESIGN.md}. A miss exceeds
+at least one error budget. Intermediate pressures are geometric means of adjacent target pressures.
+Grid endpoints need not be mass maxima.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Sample & Total & Inside & Inside (\%) & Misses inside & Misses outside\\
+\midrule
+$1.0\,\Ms$ & 146 & 75 & 51.4 & 0 & 0\\
+$1.2\,\Ms$ & 146 & 111 & 76.0 & 0 & 3\\
+$1.4\,\Ms$ & 145 & 116 & 80.0 & 0 & 3\\
+$1.6\,\Ms$ & 138 & 115 & 83.3 & 0 & 5\\
+$1.8\,\Ms$ & 127 & 96 & 75.6 & 0 & 1\\
+$2.0\,\Ms$ & 100 & 41 & 41.0 & 0 & 3\\
+\midrule
+All target masses & 802 & 554 & 69.1 & 0 & 15\\
+Intermediate pressures & 656 & 498 & 75.9 & 0 & 6\\
+Grid endpoints & 146 & 0 & 0.0 & 0 & 58\\
+\midrule
+Total & 1,604 & 1,052 & 65.6 & 0 & 79\\
+\bottomrule
+\end{tabular}
+\end{center}
+Theorem 1 imposes no sound-speed bound. We separately screened each star by its largest segment
+slope $c_s^2=\Delta p/\Delta\ep$ on the interpolant, with $c_{\rm light}=1$. Of the 1,052 inside, 154 exceed
+$1+10^{-8}$. The maxima are about 2.247--3.211 for 30 configurations from ALF2 and SQM1--3, and
+1.00011 or 1.00300 for the other 124. Of 1,348 passing the slope test, 898 lie inside the class.
+
+Of 13,878 piecewise-linear stress cases, all 1,942 passing the sampled profile test met both targets.
+Sampling can miss excursions between points. The counts carry no population weights.
 
 \sub{External numerical example}
-The selected public row is number 2,415 of sequence
-\pathsrc{chi_mean_field_vacuum_value_394_698955266}. Rotation was disabled
-in the released table. We used its $\Lambda$ for the prediction, and ran QLIMR
-v1.0.0 separately with rotation enabled at the stated central density. The latter
-reproduced the released tide to $2.4\times10^{-6}$ relative. A profile certificate
-for another interpolation of the same knots cannot certify the QLIMR interpolant.
-See \pathsrc{validation/public_case/README.md} for the selection and comparisons.
+Row 2,415 of \pathsrc{chi_mean_field_vacuum_value_394_698955266} supplies $\Lambda$ but omits rotation.
+At the same central density, QLIMR v1.0.0 with rotation enabled reproduced the tide to
+$2.4\times10^{-6}$ relative. A certificate for another interpolant of the same knots cannot certify the
+QLIMR interpolant. See \pathsrc{validation/public_case/README.md} for selection and comparisons.
 
 \partpage{6}{A lower bound on any prediction error}
 For each of two pairs, take the member with smaller $\Q$ to have
@@ -310,29 +372,29 @@ $\ep=3.23+(p-0.16)/0.68$ up to $p=0.34$.
 Continue with $c_s^2=1$ and no further jump. Take $p_c=0.73$. The outer trace
 at the jump has $q<0.4121$ against $q_0>0.6872$.
 
+\clearpage
 \sub{Existence by bracketing}
 Let subscript $b$ denote the high member, $a$ the low one. The pressure
 intervals below are for $a$. The two endpoint evaluations satisfy
 $\Lambda_a(p_{\rm left})>\Lambda_b>\Lambda_a(p_{\rm right})$ in each row.
 The enclosures of $\Q_a$ cover \emph{every} central pressure in the bracket.
-\begin{center}\small
+\begin{center}
 \begin{tabular}{lcc}
 \toprule
 Quantity & R & J\\
 \midrule
 $\Lambda_b$ & $[155.7566564,155.7566567]$ & $[191.5122252,191.5122255]$\\
-$p_c$ bracket & $[.25307981,.25307982]$ & $[.23736852,.23736854]$\\
+$p_{c,a}$ bracket & $[.25307981,.25307982]$ & $[.23736852,.23736854]$\\
 $\Q_b$ & $[4.1666705,4.1666706]$ & $[4.4395672,4.4395674]$\\
 $\Q_a$ & $[4.0756794,4.0757273]$ & $[4.3508261,4.3510354]$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Regular dependence on central pressure gives equality of the tides somewhere
-in each bracket. Overlap of two output intervals by itself would be insufficient.
-If $a,b$ now denote the positive values of $\Q$, an error limit $e$ requires a
-common prediction in both $[a(1-e),a(1+e)]$ and $[b(1-e),b(1+e)]$.
-Intersection requires $e\ge(b-a)/(b+a)$. Substituting the smallest $b$ and
-largest $a$ gives more than $1.103\%$ for R and $1.007\%$ for J.
+By continuity the tide takes its target value inside each bracket.
+An overlap of two enclosures alone would not prove equality.
+Use the smallest $\Q_b$ and largest $\Q_a$ in Eq.~(10) of the main text.
+The resulting worst relative error exceeds $1.103\%$ for R and $1.007\%$
+for J.
 
 \sub{Restoring physical units}
 Scaling both density and pressure by $k$ scales mass and radius by $k^{-1/2}$.
@@ -343,10 +405,43 @@ $2.214\,\Ms$ respectively. For J the pressures $4$ and $1.4$ give masses above
 $2.099$ and $2.458\,\Ms$. These are witnesses of support, without a search for
 a maximum mass. Section S9 specifies the radial test.
 
-The calculation uses interval propagation on the linear pressure segments
-and checks both the endpoint signs and the whole bracket. Refinement repeats
-the enclosure at another order. No common crust is imposed in this section.
+The checker repeats the enclosures at Taylor orders 16 and 12.
 \code{python3 theory/mechanism/verify_unified.py --section limits --refined}
+
+\sub{Branch structure of the high member of J}
+At $p_t=0.16$ the outer energy density is $1+0.16/0.36$ and the inner
+density is $3.23$, a ratio of about $2.23615$. Hold this law and its mass
+scale fixed. We integrate hydrostatic equilibrium and the regular
+zero-frequency equations of S9 on each pressure segment.
+Write $a_F=\zeta/r^3$ and $b_F=e^{-N_m}F_s/\ep_0$, with
+$b_F(0)=1$. Evolving these two quantities separately avoids division
+by a vanishing flux. The rapid-conversion jump adds
+$b_F(1/H_o-1/H_i)/g_t$ to $a_F$. Slow conversion keeps $a_F$ continuous.
+Both keep $b_F$ continuous.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p_c$ & $M/\Ms$ & $b_F(R)$ rapid & $b_F(R)$ slow\\
+\midrule
+0.1600 & 1.268952 & 0.341479 & 0.341479\\
+0.1601 & 1.268837 & $-0.072827$ & 0.341469\\
+0.2000 & 1.225745 & $-0.057056$ & 0.335135\\
+0.3100 & 1.180614 & $-0.000341$ & 0.307037\\
+0.3110 & 1.180613 & 0.000066 & 0.306745\\
+0.7300 & 1.400000 & 0.073087 & 0.209665\\
+\bottomrule
+\end{tabular}
+\end{center}
+The model at the transition has no dense core. Independent searches locate
+the mass minimum and the rapid surface flux zero at $p_c\simeq0.31084$. The sign
+change is consistent with an unstable segment for rapid conversion.
+The slow flux stays positive at the sampled pressures. A mass turning
+point alone cannot establish the same conclusion for both interface
+conditions. These numerical results give neither an enclosure of the
+intervening branch nor a mode spectrum. The radial sign test in the
+pair certificate applies to the matched stars and the stated heavier
+examples independently of this scan.
+\code{python3 validation/j_branch.py}
 \partpage{7}{Why independent adjustments exist}
 \sub{The seven central variables}
 In this section scale pressure and energy density by the star's central energy
@@ -554,7 +649,7 @@ $u-Q_*\mathcal F(u)$ by
 A bound less than one also implies invertibility of $Q_* C$. By Brouwer's
 theorem there is a zero inside the cube. This argument proves existence
 without proving uniqueness. The following numbers bound the largest row.
-\begin{center}\small
+\begin{center}
 \begin{tabular}{lccrr}
 \toprule
 $\delta/p_t$ & Matches per star & Core $c_s^2$ & Degree 32, $\rho=10^{-18}$ & Degree 34, $\rho=10^{-19}$\\
@@ -603,9 +698,10 @@ bracket and the stellar enclosures are inputs.
 \sub{Catalogue restoration}
 \pathsrc{Universality.Rank.lower} proves the polynomial inequality over the
 full rectangle in S7. The coefficient-generation scripts link its explicit
-polynomial to the series recurrence. \pathsrc{Universality.Directions} uses
-a determinant expansion, transport and localization hypotheses to prove
-independence. \pathsrc{Universality.Restoration.hide} uses this local information
+polynomial to the series recurrence. In \pathsrc{Universality.Directions}, the
+determinant expansion and the transport and localization assumptions give
+independent controls. The theorem \pathsrc{Universality.Restoration.hide}
+uses this local information
 and the pressure ordering to restore a finite list with a common adjustment.
 Analyticity, differentiability of the stellar map, its derivative and control
 supports, as well as openness of the physical restrictions, require S7--S9.
@@ -627,4 +723,4 @@ with the desired fluid model. Then review the calculations in S2--S4 and the
 existence argument of S7--S10 separately. A failure of the profile certificate
 would remove the forward error guarantee. The construction matching a finite
 list of observables does not require the numerical predictor.
-\end{document}
+\finishverification

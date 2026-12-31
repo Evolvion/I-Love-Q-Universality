@@ -11,11 +11,17 @@ import json
 from pathlib import Path
 import re
 import subprocess as sp
+import sys
+
+from pypdf import PdfReader
 
 from annotations import APPENDIX, ARTICLE
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+from build import PDF, appendix_pages
+
 PAPER = ROOT / "paper"
 TEX = (PAPER / "article.tex").read_text(encoding="utf-8")
 SUPP = (PAPER / "appendix.tex").read_text(encoding="utf-8")
@@ -27,7 +33,8 @@ ALT = {
     "fig2": "A discontinuity and a continuous layer give the same five observables at the two endpoint masses. Differences in radius and tidal response appear between the endpoints.",
 }
 # Only the beginning page is used for a passage that spans two pages.
-BREAKS = (108, 210, 332, 434)
+BREAKS = ("radial-rate", "theorem-1", "limits", "rank", "discussion")
+FLOAT_PAGES = {"table-3": 6}
 PRIMARY = ["eq-2", "eq-4", "eq-7", "eq-9", "fig-1", "eq-10", "rank", "theorem-2",
            "baryons", "layers", "verification"]
 ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII")
@@ -48,12 +55,13 @@ def pandoc(content, source, target, *options):
 
 
 def paper_parts():
-    body = TEX.split(r"\maketitle")[1].split(r"\bibliographystyle")[0]
-    body = re.sub(r"\\begin\{(equation|align|figure|table)\}.*?\\end\{\1\}",
+    body = TEX.split(r"\maketitle")[1].split(r"\input{appendix}")[0]
+    body = re.sub(r"\\begin\{(equation|align|figure|table\*?)\}.*?\\end\{\1\}",
                   lambda m: "\n\n"+m[0]+"\n\n", body, flags=re.S)
     blocks = [TEX.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].strip()]
     blocks += [s.strip() for s in re.split(r"\n\s*\n", body.strip()) if s.strip()]
     start = ntext = neq = sec = 0
+    page = 1
     heading = "Abstract"
     for src in blocks:
         if src.startswith(r"\section"):
@@ -76,7 +84,9 @@ def paper_parts():
         elif uid != "abstract":
             ntext += 1
             label = f"Passage {ntext}"
-        yield dict(id=uid, label=label, page=1+sum(line >= n for n in BREAKS), title=title,
+        if uid in BREAKS:
+            page += 1
+        yield dict(id=uid, label=label, page=FLOAT_PAGES.get(uid, page), title=title,
                    note=note, appendix=appendix, lean=lean, src=src, heading=heading,
                    lines=[line, line+src.count("\n")])
         heading = ""
@@ -84,7 +94,8 @@ def paper_parts():
 
 
 def appendix_parts():
-    sections = re.split(r"(?=^\\partpage\{)", SUPP.split(r"\end{document}")[0], flags=re.M)[1:]
+    pages = appendix_pages(PdfReader(ROOT / PDF))
+    sections = re.split(r"(?=^\\partpage\{)", SUPP.split(r"\finishverification")[0], flags=re.M)[1:]
     require(len(sections) == 11, "Unexpected appendix length")
     for n, section in enumerate(sections, 1):
         m = re.match(r"\\partpage\{(\d+)\}\{([^}]+)\}", section)
@@ -94,12 +105,13 @@ def appendix_parts():
         if pieces[0].strip() == m[0]:
             pieces.pop(0)
         for k, piece in enumerate(pieces):
-            src = piece.strip()
+            src = piece.strip().removesuffix(r"\clearpage").rstrip()
             line = SUPP.count("\n", 0, SUPP.index(src))+1
             lean, note = APPENDIX[line]
             sub = re.match(r"\\sub\{([^}]+)\}", src)
             uid = f"s{n}" + (f"-{k+1}" if k else "")
-            yield dict(id=uid, label=f"S{n}" + (f" · {k+1}" if k else ""), page=n,
+            page = pages[n] + section[:section.index(src)].count(r"\clearpage")
+            yield dict(id=uid, label=f"S{n}" + (f" · {k+1}" if k else ""), page=page,
                        title=sub[1] if sub else m[2], note=note, lean=lean, appendix=n,
                        heading="" if k else heading, src=src, lines=[line, line+src.count("\n")],
                        paper=PRIMARY[n-1])
@@ -108,7 +120,7 @@ def appendix_parts():
 def bibliography(cited):
     records = {r["id"]: r for r in json.loads(pandoc(BIB, "biblatex", "csljson"))}
     err = records.pop("Hinderer2009erratum")
-    require(len(cited) == 26 and set(records) == set(cited) and cited[12] == "Hinderer2008",
+    require(len(cited) == 29 and set(records) == set(cited) and "Hinderer2008" in cited,
             "Review the bibliography or the linked erratum")
     links = {"Kamata2026": "https://arxiv.org/abs/"+re.search(r"eprint=\{([^}]+)\}", BIB)[1],
              "LALSuite": re.search(r"\\href\{(https://pypi.org/[^}]+)\}", BIB)[1]}
@@ -184,10 +196,14 @@ class Renderer:
         return self.protect(f'<a class="crossref" href="#{key}">{value}</a>')
 
     def unit(self, src):
+        src = re.sub(r"\\href\{(https://[^}]+)\}\{([^}]+)\}", lambda m: self.protect(
+            f'<a href="{escape(m[1])}" rel="noopener noreferrer" target="_blank">{escape(m[2])}</a>'), src)
+        src = re.sub(r"\\codehash\{([a-f0-9]{64})\}", lambda m: self.protect(
+            "<code>"+m[1]+"</code>"), src)
         src = re.sub(r"\\cite\{([^}]+)\}", self.cite, src)
         src = re.sub(r"\\ref\{([^}]+)\}", self.xref, src)
         src = re.sub(r"\\pathsrc\{([^}]+)\}", lambda m: self.protect(path_link(m)), src)
-        src = re.sub(r"\\vs\{(\d+)\}", r"Sec.~S\1 of the Verification Appendix", src)
+        src = re.sub(r"\\vs\{(\d+)\}", r"Appendix~S\1", src)
         src = re.sub(r"\\paragraph\{(.*?)\}", r"\\emph{\1}", src)
         src = re.sub(r"\\rm ([a-zA-Z]+)", r"\\mathrm{\1}", src)
         src = src.replace(r"{\mathrm{g}\,cm^{-3}}", r"{\mathrm{g\,cm}^{-3}}")
@@ -210,7 +226,7 @@ class Renderer:
 
     def block(self, item):
         src, uid = item["src"], item["id"]
-        if src.startswith((r"\begin{figure}", r"\begin{table}")):
+        if src.startswith((r"\begin{figure}", r"\begin{table}", r"\begin{table*}")):
             cap = re.search(r"\\caption\{(.*)\}\s*\\label", src, re.S)[1]
             caption = "<strong>"+item["label"]+".</strong> "+self.unit(cap)
             if uid.startswith("table-"):
@@ -251,7 +267,7 @@ class Renderer:
         return "\n".join(out)
 
     def convert(self, cards):
-        macros = (PAPER / "layout.tex").read_text() if self.supplement else TEX
+        macros = TEX + (PAPER / "layout.tex").read_text()
         defs = "\n".join(re.findall(r"^\\newcommand\{\\(?:I|Q|ep|av|Ms|dif|pd)\}.*$", macros, re.M))
         tex = defs+"\n\\begin{document}\n"+("\n\n"+MARK+"\n\n").join(self.parts)+"\n\\end{document}"
         block = pandoc(tex, "latex", "html5", "--math-method=mathml")
@@ -287,7 +303,7 @@ def read_edition(supplement):
             "Check annotations against current TeX line numbers")
     renderer = Renderer(rows, supplement)
     doc = "appendix" if supplement else "letter"
-    pdf = "Verification.pdf" if supplement else "I-Love-Q-Universality.pdf"
+    pdf = PDF + (f'#page={rows[0]["page"]}' if supplement else "")
     cards, options = [], []
     for item in rows:
         uid, label, title = item["id"], item["label"], item["title"]
@@ -307,9 +323,9 @@ def read_edition(supplement):
         refs = bibliography(renderer.cited)
         options.append('<option value="references">References</option>')
     require(renderer.equations == (5 if supplement else 11), "Equation count changed")
-    require(converted.count('<math display="block"') == (23 if supplement else 12), "Lost display")
+    require(converted.count('<math display="block"') == (23 if supplement else 15), "Lost display")
     require(converted.count('<math display="inline"') == src.count("$")//2, "Lost inline math")
-    require(converted.count("<table>") == (5 if supplement else 2), "Lost table")
+    require(converted.count("<table>") == (7 if supplement else 3), "Lost table")
     require(converted.count('class="cite"') == src.count(r"\cite{"), "Lost a citation")
     index = (ROOT / "index.html").read_text(encoding="utf-8")
     top = index.split("<body>")[1].split("</header>")[0].strip()+"</header>"
@@ -318,10 +334,10 @@ def read_edition(supplement):
     top = top.replace(f'href="{doc}.html"', f'href="{doc}.html" aria-current="page"')
     page = (HERE / "letter-template.html").read_text(encoding="utf-8")
     related = ('<p class="related"><a href="letter.html">Read the paper</a> · '
-               '<a href="Verification.pdf">Appendix PDF ↗</a></p>' if supplement else "")
+               f'<a href="{pdf}">Open the PDF at S1 ↗</a></p>' if supplement else "")
     data = dict(HEADER=top, EDITION=sha256(src.encode()).hexdigest(), DOC=doc, PDF=pdf,
                 PAPER_TITLE=escape(TITLE), AUTHOR=escape(META["author"]), EMAIL=META["email"],
-                DATE=escape(META["date"]), KIND="Verification appendix" if supplement else "Preprint",
+                DATE=escape(META["date"]), KIND="Verification appendix" if supplement else "Revised manuscript",
                 TITLE="Verification appendix" if supplement else escape(TITLE), RELATED=related,
                 PASSAGES=converted, OPTIONS="\n".join(options), REFERENCES=refs,
                 JSON=json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))

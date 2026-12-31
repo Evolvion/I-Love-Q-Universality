@@ -9,7 +9,7 @@
   const base="https://evolvion.github.io/I-Love-Q-Universality/";
   function address(item) {
     return item.paper
-      ? {page:"appendix.html",pdf:"Verification.pdf",source:"paper/appendix.tex"}
+      ? {page:"appendix.html",pdf:"I-Love-Q-Universality.pdf",source:"paper/appendix.tex"}
       : {page:"letter.html",pdf:"I-Love-Q-Universality.pdf",source:"paper/article.tex"};
   }
   function reviewMarkdown(title,edition,passages,read) {

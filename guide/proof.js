@@ -4,7 +4,7 @@
   "use strict";
   const steps=[
     {
-      short:"Five numbers at the cut", paper:"eq-2", lean:"Flow.project", ref:"Eq. (2)",
+      pdfPage:7, short:"Five numbers at the cut", paper:"eq-2", lean:"Flow.project", ref:"Eq. (2)",
       title:"What must the core tell the mantle?",
       intro:"Cut a spherical star at a known pressure. The mantle needs the mass and radius at the cut. For tides and rotation it needs three more numbers. The trick is choosing the third one so it carries no arbitrary part of the solution.",
       reason:"Both metric pairs obey the same homogeneous equations. Adding any multiple of the tidal pair to the forced pair leaves v₂ − U h₂ unchanged because U = vᴴ/hᴴ. After division by the spin normalization, this gives B. The three response variables U, η and B pass continuously through an equilibrium density jump. Only their rates change.",
@@ -25,7 +25,7 @@
       }
     },
     {
-      short:"A positive gap", paper:"eq-4", lean:"Universality.signed", ref:"Eq. (4)",
+      pdfPage:8, short:"A positive gap", paper:"eq-4", lean:"Universality.signed", ref:"Eq. (4)",
       title:"Which way does relativity move the relation?",
       intro:"For a nonincreasing mean density, the combination (Q̄ − 1) Ī² − Λ has a definite positive sign. The easiest place to see why is inside the star.",
       reason:"The surface gap is proportional to E(R). Multiply E by a positive weight to cancel the term proportional to E in its radial equation. The product starts at zero and receives a positive contribution on each smooth interval. Continuity carries the sign through the interfaces.",
@@ -41,7 +41,7 @@
       }
     },
     {
-      short:"Test the two endpoints", paper:"eq-7", lean:"Flow.endpoints", ref:"Eq. (7)",
+      pdfPage:9, short:"Test the two endpoints", paper:"eq-7", lean:"Flow.endpoints", ref:"Eq. (7)",
       title:"How can two densities cover a whole interval?",
       intro:"Freeze the other variables at a proposed boundary. The outward rate relative to that boundary is an affine function of the local density ratio q. Two endpoint rates determine every rate between them.",
       reason:"Write the local density as a mixture of its lowest and highest allowed values. The contact rate is the same mixture of the two rates. If both point inward, every mixture points inward. A separate quadratic dependence on the spin variable v requires a chord correction. The proof checks that dependence too.",
@@ -58,7 +58,7 @@
       }
     },
     {
-      short:"From signs to percentages", paper:"eq-9", lean:"Surface.forward", ref:"Eq. (9)",
+      pdfPage:10, short:"From signs to percentages", paper:"eq-9", lean:"Surface.forward", ref:"Eq. (9)",
       title:"Where do 0.55% and 0.99% come from?",
       intro:"Follow the two spin responses at the same tidal coordinate. The proof confines them between comparison surfaces over 96 adjoining depth intervals. Vacuum matching converts the final bounds into errors in the logarithms.",
       reason:"At the surface the inertia decreases with v and the quadrupole increases with L. This lets us use endpoint tests for each response. A bound b on the absolute log error gives a prediction ratio between exp(−b) and exp(b). The larger possible relative error is exp(b) − 1.",
@@ -73,10 +73,10 @@
       }
     },
     {
-      short:"Which stars qualify?", paper:"fig-1", lean:"", ref:"Figure 1",
+      pdfPage:11, short:"Which stars qualify?", paper:"fig-1", lean:"", ref:"Figure 1",
       title:"What happens outside the profile test?",
       intro:"A sufficient condition works in one direction. If a model passes, the theorem gives the error limits. If it fails, one has to look at the responses themselves.",
-      reason:"The continuous interval calculation for fourteen laws and the screen of 1,604 tabulated configurations answer different questions. One encloses ranges of central density. The other checks discrete examples. Of the 552 outside the screen, 473 still meet both targets.",
+      reason:"Fourteen piecewise polytropes cover the full mass range. Six other laws have excluded intervals. Two of these, H3 and ALF3, also have admitted intervals. Separately, 1,052 of 1,604 tabulated stars pass the profile test. Of the 552 outside, 473 still meet both targets.",
       scope:"These counts describe the selected equations of state and sampling scheme. They do not measure the fraction of observed stars satisfying the hypotheses. S5 and the archived data provide the evidence here.",
       example:"Inspect the tabulated sample", detail:"A miss means that at least one of the two prediction errors exceeds the target. Each row counts configurations, which can share a matter law.",
       demo(box){
@@ -88,11 +88,11 @@
       }
     },
     {
-      short:"An unavoidable error", paper:"eq-10", lean:"Universality.equal_tide", ref:"Eq. (10)",
+      pdfPage:12, short:"An unavoidable error", paper:"eq-10", lean:"Universality.equal_tide", ref:"Eq. (10)",
       title:"Can a better formula always reach one percent?",
       intro:"Two stars can have the same mass and tide and different quadrupoles. Even the best common prediction must make a mistake for at least one of them.",
       reason:"The star with the lower quadrupole favours a lower guess. The other favours a higher one. Their fractional errors balance at the harmonic mean. S6 proves the tides coincide somewhere inside a pressure bracket and bounds the quadrupoles over that entire bracket.",
-      scope:"The two pairs are self-bound examples. Pair R has continuous interior density. These examples challenge a guarantee based on causality and stability alone. The higher-quadrupole member of each pair fails the density test.",
+      scope:"These are extreme self-bound models. The low member of each pair has sound speed equal to the speed of light. Pair R has continuous interior density. In J the high member at central pressure 0.73 lies beyond a declining mass segment. The interface prescription matters for stability.",
       example:"Try to beat the best common guess", detail:"These are the closest allowed quadrupoles from the S6 enclosures. Using the rounded paper table instead could overstate the precision of the calculation.",
       demo(box){
         choices(box,["Pair R","Pair J"],i=>{
@@ -116,7 +116,7 @@
       }
     },
     {
-      short:"Seven independent controls", paper:"rank", lean:"Rank.lower", ref:"Rank argument",
+      pdfPage:14, short:"Seven independent controls", paper:"rank", lean:"Rank.lower", ref:"Rank argument",
       title:"How can the core repair seven changes at once?",
       intro:"Smoothing the jump perturbs the state at the cut. Two background quantities and three responses must return to their old values. Including enthalpy and baryon number raises the count to seven.",
       reason:"Changing density at a single pressure gives one direction of change. Moving that pressure through a central annulus produces a family of directions. A nonzero determinant shows that seven independent ones can be chosen. The first coefficient that survives in the determinant is d₇, multiplying the tenth power of the expansion variable.",
@@ -131,7 +131,7 @@
       }
     },
     {
-      short:"One law for a finite list", paper:"theorem-2", lean:"Restoration.hide", ref:"Theorem 2",
+      pdfPage:15, short:"One law for a finite list", paper:"theorem-2", lean:"Restoration.hide", ref:"Theorem 2",
       title:"Why does one law work for several stars?",
       intro:"Sort the stars by central pressure. Each new star reaches a pressure band that every earlier star misses. Adjusting the matter law in that band preserves all earlier matches.",
       reason:"Each band supplies seven independent controls. In the derivative of the simultaneous matching problem the blocks above the diagonal vanish, and the diagonal blocks are invertible. The implicit function theorem then restores the data for sufficiently small widths. A single law fits the chosen catalogue.",
@@ -147,7 +147,7 @@
       }
     },
     {
-      short:"Stability through a layer", paper:"baryons", lean:"Layer.eliminate", ref:"Stability assumptions",
+      pdfPage:16, short:"Stability through a layer", paper:"baryons", lean:"Layer.eliminate", ref:"Stability assumptions",
       title:"What happens when the layer becomes thin?",
       intro:"The density changes by a finite amount in a shrinking pressure interval. Its derivative can become very large. An appropriate change of variable cancels that term in the radial perturbation equation.",
       reason:"In Uₛ = Wₛ − 1/(gH), the two terms containing the density derivative cancel. The remaining rate in fractional layer position is proportional to the pressure width. The limiting transfer, including a residual rapid jump, recovers the original change. The sign of the physical radial-mode problem uses an additional energy argument.",
@@ -159,7 +159,7 @@
       }
     },
     {
-      short:"Layers of finite thickness", paper:"layers", lean:"Layer.sly_width", ref:"Two finite layers",
+      pdfPage:17, short:"Layers of finite thickness", paper:"layers", lean:"Layer.sly_width", ref:"Two finite layers",
       title:"How thick can the replacement be?",
       intro:"Two explicit continuous laws reproduce the exterior data of the same two reference stars. The wider replacement matches five quantities per star. The narrower one also matches central enthalpy and baryon number.",
       reason:"The same pressure interval appears at different radii in the two stars. Hydrostatic balance sets the lapse change across the layer. The larger local gravity gradient in the heavier star achieves that change over a smaller radial fraction.",
@@ -177,7 +177,7 @@
       }
     },
     {
-      short:"What Lean checks", paper:"verification", lean:"Audit", ref:"Verification",
+      pdfPage:18, short:"What Lean checks", paper:"verification", lean:"Audit", ref:"Verification",
       title:"Which claims can a reviewer check in Lean?",
       intro:"Separate the mathematical implication, the physical inputs and the numerical evaluations. The formal source shows exactly how much the implication assumes.",
       reason:"For example, Surface.forward takes a valid comparison route and endpoint tests. Its conclusion gives both relative error bounds. A reviewer can inspect these hypotheses, then follow S3 and S4 for the construction and external evaluation of the route.",
@@ -249,7 +249,7 @@
         <label class="picker">Choose a step<select id="proof-step">${options}</select></label>
         <a class="link how" href="#review/reproduce">Run the checks ${icon("forward")}</a></aside>
       <article class="studio"><div class="lesson-head"><span class="eyebrow">Step ${n} of ${steps.length} &nbsp; / &nbsp; S${n}</span>
-        <a class="link" href="Verification.pdf#page=${n}" target="_blank" rel="noopener">PDF · S${n} ${icon("out")}</a></div>
+        <a class="link" href="I-Love-Q-Universality.pdf#page=${item.pdfPage}" target="_blank" rel="noopener">PDF · S${n} ${icon("out")}</a></div>
         <h1 tabindex="-1">${item.title}</h1><p class="lead">${item.intro}</p>
         <div class="proof-links"><a class="link" href="letter.html#${item.paper}">${icon("paper")} Paper · ${item.ref}</a>
           <a class="link" href="appendix.html#s${n}">Derivation · S${n} ${icon("forward")}</a>${formal}</div>
